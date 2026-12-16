@@ -39,10 +39,18 @@ def get_dashboard_stats(conn: sqlite3.Connection = Depends(get_db)) -> Dict[str,
     """).fetchone()
 
     # Fraud indicators breakdown
-    ind_total = conn.execute("SELECT COUNT(*) FROM fraud_indicators").fetchone()[0]
+    # Count each operational finding once. A claim may contribute several findings.
     pillar_counts = {}
-    for row in conn.execute("SELECT pillar, COUNT(*) FROM fraud_indicators GROUP BY pillar").fetchall():
-        pillar_counts[row[0]] = row[1]
+    indicator_flow = {}
+    for pillar, line, count in conn.execute("""
+        SELECT i.pillar, p.line_of_business, COUNT(*)
+        FROM fraud_indicators i
+        JOIN claims c ON c.claim_id = i.claim_id
+        JOIN policies p ON p.policy_id = c.policy_id
+        GROUP BY i.pillar, p.line_of_business
+    """):
+        pillar_counts[pillar] = pillar_counts.get(pillar, 0) + count
+        indicator_flow.setdefault(pillar, {})[line] = count
 
     # Entity counts
     claimants_count = conn.execute("SELECT COUNT(*) FROM claimants").fetchone()[0]
@@ -50,7 +58,9 @@ def get_dashboard_stats(conn: sqlite3.Connection = Depends(get_db)) -> Dict[str,
     invoices_count = conn.execute("SELECT COUNT(*) FROM invoices").fetchone()[0]
     payments_count = conn.execute("SELECT COUNT(*) FROM payments").fetchone()[0]
     edges_count = conn.execute("SELECT COUNT(*) FROM relationship_edges").fetchone()[0]
-    investigations_count = conn.execute("SELECT COUNT(*) FROM investigations").fetchone()[0]
+    investigation_statuses = dict(conn.execute("""
+        SELECT investigation_status, COUNT(*) FROM investigations GROUP BY investigation_status
+    """))
     events_count = conn.execute("SELECT COUNT(*) FROM immutable_events").fetchone()[0]
 
     # Event hash chain tip (latest sequence tip)
@@ -71,6 +81,7 @@ def get_dashboard_stats(conn: sqlite3.Connection = Depends(get_db)) -> Dict[str,
         "total_claims": sum(tier_counts.values()),
         "risk_tiers": tier_counts,
         "claim_statuses": status_counts,
+        "investigation_statuses": investigation_statuses,
         "financials": {
             "total_claimed_dollars": round((fin_row[0] or 0) / 100.0, 2),
             "total_payout_cap_dollars": round((fin_row[1] or 0) / 100.0, 2),
@@ -80,8 +91,9 @@ def get_dashboard_stats(conn: sqlite3.Connection = Depends(get_db)) -> Dict[str,
             "total_net_paid_dollars": round((fin_row[5] or 0) / 100.0, 2),
         },
         "indicators": {
-            "total_persisted": ind_total,
+            "total_persisted": sum(pillar_counts.values()),
             "by_pillar": pillar_counts,
+            "by_pillar_and_line": indicator_flow,
         },
         "entities": {
             "claimants": claimants_count,
@@ -89,7 +101,7 @@ def get_dashboard_stats(conn: sqlite3.Connection = Depends(get_db)) -> Dict[str,
             "invoices": invoices_count,
             "payments": payments_count,
             "relationship_edges": edges_count,
-            "investigations": investigations_count,
+            "investigations": sum(investigation_statuses.values()),
             "immutable_events": events_count,
         },
     }

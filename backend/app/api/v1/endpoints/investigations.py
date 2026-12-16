@@ -72,10 +72,10 @@ def list_investigations(
 ) -> Dict[str, Any]:
     """Lists investigations with triage filters and linked claim risk metrics."""
     ALLOWED_STATUSES = {
-        "ALL", "OPEN", "IN_PROGRESS", "EVIDENCE_COLLECTION", "SIU_FIELD_REVIEW",
+        "ALL", "OPEN", "IN_PROGRESS", "EVIDENCE_COLLECTION", "SIU_FIELD_REVIEW", "LEGAL_ESCALATION",
         "CLOSED_CONFIRMED_FRAUD", "CLOSED_CLEARED_BENIGN", "CLOSED_INSUFFICIENT_EVIDENCE"
     }
-    ALLOWED_PRIORITIES = {"ALL", "P1_CRITICAL", "P2_HIGH", "P3_MEDIUM", "P4_LOW"}
+    ALLOWED_PRIORITIES = {"ALL", "P1_CRITICAL", "P2_HIGH", "P3_STANDARD", "P3_MEDIUM", "P4_LOW"}
 
     if status and status not in ALLOWED_STATUSES:
         raise HTTPException(

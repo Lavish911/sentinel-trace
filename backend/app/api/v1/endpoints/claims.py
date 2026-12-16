@@ -37,6 +37,10 @@ def list_claims(
     claim_status: Optional[str] = None,
     search: Optional[str] = None,
     scenario: Optional[str] = None,
+    line_of_business: Optional[str] = Query(
+        None, pattern="^(AUTO|PROPERTY|WORKERS_COMP|COMMERCIAL_GENERAL|MEDICAL)$"
+    ),
+    pillar: Optional[str] = Query(None, pattern="^(NETWORK|BEHAVIORAL|FINANCIAL|DOCUMENT)$"),
     conn: sqlite3.Connection = Depends(get_db)
 ) -> Dict[str, Any]:
     """Returns paginated, filterable list of claims with forensic triage metadata."""
@@ -82,6 +86,16 @@ def list_claims(
         where_clauses.append("c.claim_status = ?")
         params.append(claim_status)
 
+    if line_of_business:
+        where_clauses.append("p.line_of_business = ?")
+        params.append(line_of_business)
+    if pillar:
+        # A claim can have multiple indicators in one pillar. Keep one row per claim.
+        where_clauses.append(
+            "c.claim_id IN (SELECT claim_id FROM fraud_indicators WHERE pillar = ?)"
+        )
+        params.append(pillar)
+
     if search:
         s_term = f"%{search}%"
         where_clauses.append("(c.claim_id LIKE ? OR clmt.full_name LIKE ? OR c.policy_id LIKE ?)")
@@ -94,6 +108,7 @@ def list_claims(
         SELECT COUNT(*) 
         FROM claims c 
         JOIN claimants clmt ON c.claimant_id = clmt.claimant_id
+        JOIN policies p ON c.policy_id = p.policy_id
         {where_sql}
     """
     total = conn.execute(count_query, params).fetchone()[0]

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 282" width="1280" height="282" role="img" aria-labelledby="title desc">
+<title id="title">SENTINEL//TRACE</title>
+<desc id="desc">Insurance fraud investigation. Curved traces connect a web of amber, blue and mint nodes.</desc>
+<defs>
+  <radialGradient id="bg" cx="79%" cy="40%" r="72%"><stop stop-color="#1a2a3e"/><stop offset="1" stop-color="#0b1018"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#536476" opacity=".43"/></pattern>
+  <linearGradient id="fade"><stop stop-color="#0b1018"/><stop offset=".54" stop-color="#0b1018" stop-opacity=".98"/><stop offset=".68" stop-color="#0b1018" stop-opacity="0"/></linearGradient>
+  <clipPath id="frame"><rect width="1280" height="282" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="1280" height="282" fill="url(#bg)"/>
+<rect width="1280" height="282" fill="url(#dots)"/>
+<g fill="none" stroke="#58728e" opacity=".55">
+  <circle cx="1000" cy="141" r="95" stroke-dasharray="3 6"/>
+  <circle cx="1000" cy="141" r="119"/>
+  <circle cx="1000" cy="141" r="170" pathLength="360" stroke-dasharray=".18 1.82" stroke-width="5"/>
+  <circle cx="1000" cy="141" r="228" stroke-dasharray="3 6"/>
+  <path d="M1000 0V282M500 141H1280" stroke-dasharray="6 5"/>
+</g>
+<g stroke="#83afff" fill="none">
+  <path opacity="0.31" d="M365 3 C696 108 766 226 1000 141 S1224 185 1390 262"/>
+  <path opacity="0.31" d="M365 9 C696 99 766 233 1000 141 S1224 192 1390 258"/>
+  <path opacity="0.31" d="M365 15 C696 90 766 240 1000 141 S1224 199 1390 254"/>
+  <path opacity="0.31" d="M365 21 C696 81 766 247 1000 141 S1224 206 1390 250"/>
+  <path opacity="0.31" d="M365 27 C696 72 766 254 1000 141 S1224 213 1390 246"/>
+  <path opacity="0.31" d="M365 33 C696 63 766 261 1000 141 S1224 220 1390 242"/>
+  <path opacity="0.31" d="M365 39 C696 54 766 268 1000 141 S1224 227 1390 238"/>
+  <path opacity="0.94" d="M365 45 C696 45 766 275 1000 141 S1224 234 1390 234"/>
+  <path opacity="0.31" d="M365 51 C696 36 766 282 1000 141 S1224 241 1390 230"/>
+  <path opacity="0.31" d="M365 57 C696 27 766 289 1000 141 S1224 248 1390 226"/>
+  <path opacity="0.31" d="M365 63 C696 18 766 296 1000 141 S1224 255 1390 222"/>
+  <path opacity="0.31" d="M365 69 C696 9 766 303 1000 141 S1224 262 1390 218"/>
+  <path opacity="0.31" d="M365 75 C696 0 766 310 1000 141 S1224 269 1390 214"/>
+  <path opacity="0.31" d="M365 81 C696 -9 766 317 1000 141 S1224 276 1390 210"/>
+</g>
+<g stroke="#55dfc2" fill="none">
+  <path opacity="0.31" d="M365 275 C696 380 766 152 1000 141 S1224 -86 1390 -9"/>
+  <path opacity="0.31" d="M365 281 C696 371 766 159 1000 141 S1224 -79 1390 -13"/>
+  <path opacity="0.31" d="M365 287 C696 362 766 166 1000 141 S1224 -72 1390 -17"/>
+  <path opacity="0.31" d="M365 293 C696 353 766 173 1000 141 S1224 -65 1390 -21"/>
+  <path opacity="0.31" d="M365 299 C696 344 766 180 1000 141 S1224 -58 1390 -25"/>
+  <path opacity="0.31" d="M365 305 C696 335 766 187 1000 141 S1224 -51 1390 -29"/>
+  <path opacity="0.31" d="M365 311 C696 326 766 194 1000 141 S1224 -44 1390 -33"/>
+  <path opacity="0.94" d="M365 317 C696 317 766 201 1000 141 S1224 -37 1390 -37"/>
+  <path opacity="0.31" d="M365 323 C696 308 766 208 1000 141 S1224 -30 1390 -41"/>
+  <path opacity="0.31" d="M365 329 C696 299 766 215 1000 141 S1224 -23 1390 -45"/>
+  <path opacity="0.31" d="M365 335 C696 290 766 222 1000 141 S1224 -16 1390 -49"/>
+  <path opacity="0.31" d="M365 341 C696 281 766 229 1000 141 S1224 -9 1390 -53"/>
+  <path opacity="0.31" d="M365 347 C696 272 766 236 1000 141 S1224 -2 1390 -57"/>
+  <path opacity="0.31" d="M365 353 C696 263 766 243 1000 141 S1224 5 1390 -61"/>
+</g>
+<g stroke="#ffb84a" fill="none">
+  <path opacity="0.31" d="M365 150 C696 300 766 -106 1000 141 S1224 22 1390 132"/>
+  <path opacity="0.31" d="M365 156 C696 291 766 -99 1000 141 S1224 29 1390 128"/>
+  <path opacity="0.31" d="M365 162 C696 282 766 -92 1000 141 S1224 36 1390 124"/>
+  <path opacity="0.31" d="M365 168 C696 273 766 -85 1000 141 S1224 43 1390 120"/>
+  <path opacity="0.31" d="M365 174 C696 264 766 -78 1000 141 S1224 50 1390 116"/>
+  <path opacity="0.31" d="M365 180 C696 255 766 -71 1000 141 S1224 57 1390 112"/>
+  <path opacity="0.31" d="M365 186 C696 246 766 -64 1000 141 S1224 64 1390 108"/>
+  <path opacity="0.31" d="M365 192 C696 237 766 -57 1000 141 S1224 71 1390 104"/>
+  <path opacity="0.31" d="M365 198 C696 228 766 -50 1000 141 S1224 78 1390 100"/>
+  <path opacity="0.31" d="M365 204 C696 219 766 -43 1000 141 S1224 85 1390 96"/>
+  <path opacity="0.94" d="M365 210 C696 210 766 -36 1000 141 S1224 92 1390 92"/>
+  <path opacity="0.31" d="M365 216 C696 201 766 -29 1000 141 S1224 99 1390 88"/>
+  <path opacity="0.31" d="M365 222 C696 192 766 -22 1000 141 S1224 106 1390 84"/>
+  <path opacity="0.31" d="M365 228 C696 183 766 -15 1000 141 S1224 113 1390 80"/>
+  <path opacity="0.31" d="M365 234 C696 174 766 -8 1000 141 S1224 120 1390 76"/>
+  <path opacity="0.31" d="M365 240 C696 165 766 -1 1000 141 S1224 127 1390 72"/>
+  <path opacity="0.31" d="M365 246 C696 156 766 6 1000 141 S1224 134 1390 68"/>
+  <path opacity="0.31" d="M365 252 C696 147 766 13 1000 141 S1224 141 1390 64"/>
+  <path opacity="0.31" d="M365 258 C696 138 766 20 1000 141 S1224 148 1390 60"/>
+  <path opacity="0.31" d="M365 264 C696 129 766 27 1000 141 S1224 155 1390 56"/>
+</g>
+<g stroke="#88a8c7" stroke-width="1.2" stroke-opacity=".56" fill="none">
+  <path d="M1000 141L908 65"/>
+  <path d="M1000 141L888 182"/>
+  <path d="M1000 141L1069 238"/>
+  <path d="M1000 141L1083 56"/>
+  <path d="M1000 141L1117 162"/>
+  <path d="M908 65L888 182"/>
+  <path d="M888 182L1069 238"/>
+  <path d="M1069 238L1117 162"/>
+  <path d="M1083 56L1117 162"/>
+  <path d="M782 206L888 182"/>
+  <path d="M756 88L908 65"/>
+  <path d="M1188 99L1083 56"/>
+  <path d="M1188 99L1117 162"/>
+  <path d="M1207 249L1117 162"/>
+  <path d="M908 65L858 13"/>
+  <path d="M888 182L815 275"/>
+</g>
+<g transform="translate(1000 141)" fill="#ffbb50"><circle r="31.200000000000003" opacity=".13"/><circle r="19.200000000000003" fill="#142131" stroke="#ffbb50"/><circle r="12"/></g>
+<g transform="translate(908 65)" fill="#80afff"><circle r="15.600000000000001" opacity=".13"/><circle r="9.600000000000001" fill="#142131" stroke="#80afff"/><circle r="6"/></g>
+<g transform="translate(888 182)" fill="#52ddbf"><circle r="15.600000000000001" opacity=".13"/><circle r="9.600000000000001" fill="#142131" stroke="#52ddbf"/><circle r="6"/></g>
+<g transform="translate(1069 238)" fill="#ffbb50"><circle r="15.600000000000001" opacity=".13"/><circle r="9.600000000000001" fill="#142131" stroke="#ffbb50"/><circle r="6"/></g>
+<g transform="translate(1083 56)" fill="#80afff"><circle r="15.600000000000001" opacity=".13"/><circle r="9.600000000000001" fill="#142131" stroke="#80afff"/><circle r="6"/></g>
+<g transform="translate(1117 162)" fill="#52ddbf"><circle r="15.600000000000001" opacity=".13"/><circle r="9.600000000000001" fill="#142131" stroke="#52ddbf"/><circle r="6"/></g>
+<g transform="translate(782 206)" fill="#ffbb50"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#ffbb50"/><circle r="3"/></g>
+<g transform="translate(756 88)" fill="#80afff"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#80afff"/><circle r="3"/></g>
+<g transform="translate(1188 99)" fill="#52ddbf"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#52ddbf"/><circle r="3"/></g>
+<g transform="translate(1207 249)" fill="#ffbb50"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#ffbb50"/><circle r="3"/></g>
+<g transform="translate(858 13)" fill="#80afff"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#80afff"/><circle r="3"/></g>
+<g transform="translate(815 275)" fill="#52ddbf"><circle r="7.800000000000001" opacity=".13"/><circle r="4.800000000000001" fill="#142131" stroke="#52ddbf"/><circle r="3"/></g>
+<rect width="1280" height="282" fill="url(#fade)"/>
+<g transform="translate(56 90) scale(1.63)">
+  <path d="M20 1 38 8v12c0 10-8 17-18 23C10 37 2 30 2 20V8Z" fill="#ffb83e"/>
+  <path d="M30 12H15l-5 9h14l-3 5H10l5 5h9l6-10H16l2-4h9Z" fill="#13171e"/>
+  <path d="m10 21 3 4h9l2-4Z" fill="#13171e"/>
+</g>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <text x="139" y="147" font-size="58" font-weight="800" letter-spacing="1.5" fill="#f4f7fc">SENTINEL<tspan fill="#ffbb50">//</tspan>TRACE</text>
+  <text x="59" y="205" font-size="24" font-weight="400" fill="#b5c5d9">Insurance fraud investigation with synthetic claims</text>
+</g>
+</g>
+</svg>

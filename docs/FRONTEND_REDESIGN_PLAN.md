@@ -3,7 +3,7 @@
 **Document ID:** `SPEC-FE-REDESIGN-001`  
 **Target Platform:** SENTINEL//TRACE Forensic Insurance Fraud Intelligence  
 **Design Role:** Lead UX Architect & Principal Frontend Engineer  
-**Status:** PROPOSED & APPROVED FOR IMPLEMENTATION (Milestones F & G)  
+**Status** · Historical proposal. See the [current cockpit](../README.md#follow-one-claim) for the implemented workflow. FastAPI serves HTML, CSS and JavaScript directly. The React component tree, bulk actions and export controls below describe the earlier proposal.
 
 ---
 
@@ -127,4 +127,3 @@ src/
 ### 3.2 Preservation of Domain Logic
 * All core cryptographic math, `ST-EVT-V2` event hashing, and 10-stage scoring formulas currently residing in `src/utils/sentinelEngine.ts` will be **strictly preserved**.
 * Domain logic will be treated as pure business functions, decoupled from React UI components, enabling seamless synchronization with the Python backend detection engine.
-
