@@ -9,7 +9,6 @@ const totalOf = counts => Object.values(counts).reduce((sum, n) => sum + n, 0);
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const folderIcon = icon('M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 10h18');
 const refreshIcon = icon('M20 11a8 8 0 1 0-2 6M20 4v7h-7');
-const arrowIcon = icon('M6 18 18 6M6 6h12v12');
 const amountIcon = icon('M16.5 7.5C15 4 8 4 8 8s8 3 8 7-7 5-9 1M12 3v18');
 const chevronIcon = icon('m9 6 6 6-6 6');
 
@@ -24,13 +23,14 @@ function overviewTotals({total_claims, entities, indicators, financials, investi
     .reduce((n, [status, count]) => n + (status.startsWith('CLOSED_') ? 0 : count), 0);
   const money = n => n >= 1e6 ? `$${(n/1e6).toFixed(2)}M` : fmtCompact(n);
   const metrics = [
-    [I.layers, 'Total claims', fmtNum(total_claims), `${fmtNum(entities.claimants)} claimants`, 'var(--plum)'],
-    [amountIcon, 'Claimed amount', money(financials.total_claimed_dollars), `${money(financials.total_approved_dollars)} approved`, 'var(--sage)'],
-    [I.nodesI, 'Fraud indicators', fmtNum(indicators.total_persisted), `${fmtNum(entities.relationship_edges)} relationships`, 'var(--gold)'],
-    [folderIcon, 'SIU cases', fmtNum(entities.investigations), `${fmtNum(active)} active · ${fmtNum(claim_statuses.SIU_HOLD||0)} claims on hold`, '#b69ffc']
+    [I.layers, 'Monitored claims', fmtNum(total_claims), `${fmtNum(entities.claimants)} claimants`],
+    [amountIcon, 'Claimed exposure', money(financials.total_claimed_dollars), `${money(financials.total_approved_dollars)} approved`],
+    [I.shield, 'Fraud indicators', fmtNum(indicators.total_persisted), 'Across 15 detectors'],
+    [folderIcon, 'SIU cases', fmtNum(entities.investigations), `${fmtNum(active)} active · ${fmtNum(claim_statuses.SIU_HOLD||0)} claims on hold`],
+    [I.nodesI, 'Relationships', fmtNum(entities.relationship_edges), `${fmtNum(entities.immutable_events)} ledger events`]
   ];
-  return `<dl class="totals">${metrics.map(([svg, label, value, note, color]) => `
-    <div class="card metric" style="--accent:${color}">
+  return `<dl class="totals">${metrics.map(([svg, label, value, note]) => `
+    <div class="metric">
       <dt><span>${svg}</span>${label}</dt>
       <dd>${value}</dd><dd class="metric-note">${note}</dd>
     </div>`).join('')}</dl>`;
@@ -100,13 +100,13 @@ function indicatorFlow({by_pillar_and_line: matrix, total_persisted: total}) {
     right[l].next += width;
     const path = `M0 ${a} C185 ${a} 215 ${b} 400 ${b}`;
     ribbons.push(`<g data-pillar="${p}" data-line="${l}" data-count="${n}" class="ribbon" stroke="${PILLAR_TINT[p]}">
-      <path d="${path}" stroke-width="${width}" opacity=".49"/>
-      <path d="${path}" stroke-width=".8" opacity=".9"/>
+      <path d="${path}" stroke-width="${width}" opacity=".47"/>
+      <path d="${path}" stroke-width=".7" opacity=".78"/>
       <path class="thread" d="${path}" pathLength="100" stroke-width="1.25"/>
     </g>`);
   }
   const caps = (items,x) => Object.entries(items).map(([key,r])=>
-    `<rect x="${x}" y="${r.y}" width="5" height="${r.height}" rx="1.8" fill="${PILLAR_TINT[key]||'#becbdc'}"/>`).join('');
+    `<rect x="${x}" y="${r.y}" width="5" height="${r.height}" rx="1.8" fill="${PILLAR_TINT[key]||'var(--ghost)'}"/>`).join('');
   return `<section class="card flow-card">
     <div class="card-h"><h2>Indicator flow</h2><div class="switch" role="group" aria-label="Indicator view">
       <button aria-pressed="true" data-mode="flow">Flow</button>
@@ -125,7 +125,7 @@ function indicatorFlow({by_pillar_and_line: matrix, total_persisted: total}) {
     <div class="tbl-wrap flow-table" hidden>
       <table class="tbl"><thead><tr><th>Line</th>${PILLARS.map(p=>`<th>${titleCase(p)}</th>`).join('')}</tr></thead>
         <tbody>${lines.map(l=>`<tr><th scope="row">${LINES[l]}</th>
-          ${PILLARS.map(p=>`<td><button data-pillar="${p}" data-line="${l}" data-count="${values(p,l)}" style="color:${PILLAR_TINT[p]}">${fmtNum(values(p,l))}</button></td>`).join('')}
+          ${PILLARS.map(p=>`<td><button data-pillar="${p}" data-line="${l}" data-count="${values(p,l)}" style="--accent:${PILLAR_TINT[p]}">${fmtNum(values(p,l))}</button></td>`).join('')}
         </tr>`).join('')}</tbody>
       </table>
     </div>
@@ -226,7 +226,7 @@ async function renderOverview() {
   const root = $('#view-overview');
   root.innerHTML = `
     <div class="page-head">
-      <div><div class="eyebrow">Special Investigation Unit</div><h1 id="ov-h">Investigation overview</h1></div>
+      <div><div class="eyebrow">Special Investigation Unit</div><h1 id="ov-h">Claims &amp; investigations</h1></div>
       <div class="head-meta">
         <span class="dataset-label">${I.layers}Synthetic data</span>
         <button class="btn btn-ghost refresh" aria-label="Refresh overview" title="Refresh overview" onclick="renderOverview()">${refreshIcon}</button>

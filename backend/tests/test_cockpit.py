@@ -9,7 +9,7 @@ client = TestClient(app)
 
 def test_cockpit_assets_are_local():
     html = client.get("/cockpit").text
-    for file in ("mark.svg", "cockpit.css", "overview.js"):
+    for file in ("mark.svg", "shield.svg", "cockpit.css", "overview.js"):
         path = "/static/" + file
         assert path in html
         assert client.get(path).status_code == 200

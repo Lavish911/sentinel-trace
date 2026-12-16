@@ -16,7 +16,7 @@
 
 ## Run locally
 
-Use Python 3.11–3.13 and SQLite with `STRICT` table support. Run these commands from the root of a fresh checkout with a virtual environment active. FastAPI serves the entire cockpit, including the charts and styles. No Node build or API key is required.
+Use Python 3.11–3.13 and SQLite with `STRICT` table support. Run these commands from the root of a fresh checkout with a virtual environment active. FastAPI serves the cockpit, charts and [fonts](backend/app/static/fonts/) locally. No Node build or API key is required.
 
 ```bash
 python -m pip install -r backend/requirements.txt
@@ -25,6 +25,8 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Open the [investigator cockpit](http://127.0.0.1:8000/) or check [database health](http://127.0.0.1:8000/api/v1/health) and the [interactive API reference](http://127.0.0.1:8000/docs).
+
+Choose **Light** (sun) or **Dark** (moon) in the header. The cockpit starts in Light and remembers your choice in this browser. You can switch while reviewing a claim without losing your filters or place. [Preview Dark mode](docs/screenshots/12_dark_overview.png).
 
 **On later runs**, start Uvicorn again. The generator creates `data/operational.db` and `data/ground_truth.db` once and refuses to replace them by default. Starting the server checks the schema and portfolio without reseeding. To keep multiple fixtures, follow the [isolated setup](docs/VERIFICATION.md#generate-a-disposable-fixture).
 
