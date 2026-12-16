@@ -1,11 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SENTINEL//TRACE — Special Investigation Unit Workstation</title>
 <meta name="description" content="Forensic insurance fraud intelligence: claim triage, entity dossiers, relationship networks, immutable event chains and SIU case management.">
 <link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<script>
+  // Apply the saved palette before the stylesheet paints the page.
+  const themeKey = 'sentinel-trace.theme';
+  function setTheme(value) {
+    const theme = value === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('link[rel="icon"]').href = theme === 'dark' ? '/static/shield.svg' : '/static/mark.svg';
+  }
+  try { setTheme(localStorage.getItem(themeKey)); }
+  catch { /* Private browsing can block storage. Start in light mode. */ }
+</script>
+<link rel="preload" href="/static/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/cockpit.css">
 </head>
 <body>
@@ -15,7 +27,7 @@
 <header class="mast">
   <div class="mast-inner">
     <a class="wordmark" href="#/overview" aria-label="SENTINEL // TRACE" title="Forensic Fraud Intelligence Cockpit">
-      <img width="32" height="36" src="/static/mark.svg" alt="">
+      <img width="32" height="36" src="/static/shield.svg" alt="">
       <span>SENTINEL<b>//</b>TRACE</span>
     </a>
     <nav class="mast-nav" aria-label="Primary">
@@ -29,6 +41,16 @@
       <button id="quick-search" title="Find claims ( / )" aria-label="Find claims" aria-keyshortcuts="/">
         <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><kbd>/</kbd>
       </button>
+      <div class="theme-switch" role="radiogroup" aria-label="Color theme">
+        <label title="Light mode">
+          <input type="radio" name="theme" value="light" aria-label="Light" checked>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><span>Light</span></span>
+        </label>
+        <label title="Dark mode">
+          <input type="radio" name="theme" value="dark" aria-label="Dark">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg><span>Dark</span></span>
+        </label>
+      </div>
       <a class="system-status" id="schema-health" href="/api/v1/health" target="_blank" rel="noopener" aria-live="polite">Checking schema</a>
     </div>
   </div>
@@ -122,6 +144,23 @@
    ================================================================ */
 'use strict';
 
+const themeSwitch = document.querySelector('.theme-switch');
+function syncThemeControl() {
+  const theme = document.documentElement.dataset.theme;
+  themeSwitch.querySelector(`[value="${theme}"]`).checked = true;
+}
+syncThemeControl();
+themeSwitch.addEventListener('change', event => {
+  setTheme(event.target.value);
+  try { localStorage.setItem(themeKey, event.target.value); }
+  catch { /* The active page still switches when storage is unavailable. */ }
+});
+window.addEventListener('storage', event => {
+  if (event.key !== themeKey && event.key !== null) return;
+  setTheme(event.newValue);
+  syncThemeControl();
+});
+
 /* ---------------- tiny DOM/format helpers ---------------- */
 const $ = (sel, el=document) => el.querySelector(sel);
 const $$ = (sel, el=document) => Array.from(el.querySelectorAll(sel));
@@ -140,7 +179,7 @@ const STATUS_BADGES = {APPROVED:'t-sage',PAID:'t-sage',PARTIALLY_PAID:'t-amber',
   P1_CRITICAL:'t-terra-deep',P2_HIGH:'t-terra',P3_STANDARD:'t-grey',BLOCKED_INVALID_RECIPIENT:'t-terra-deep',AUTHORIZED:'t-plum',DISBURSED:'t-sage',REVERSED_CLAWBACK:'t-amber',CANCELLED:'t-grey',
   CONFIRMED_FRAUD:'t-terra-deep',CLEARED_BENIGN:'t-sage',INSUFFICIENT_EVIDENCE:'t-grey',SUSPENDED:'t-terra',IN_NETWORK:'t-sage',OUT_OF_NETWORK:'t-grey'};
 const statusBadge = (s, label) => `<span class="badge ${STATUS_BADGES[s]||'t-grey'}">${esc(label||titleCase(s)||'—')}</span>`;
-const PILLAR_TINT = {NETWORK:'#ffbc54', FINANCIAL:'#53dcbc', DOCUMENT:'#81acff', BEHAVIORAL:'#bc9afc'};
+const PILLAR_TINT = {NETWORK:'var(--network)', FINANCIAL:'var(--financial)', DOCUMENT:'var(--document)', BEHAVIORAL:'var(--behavioral)'};
 const PILLAR_CAP = {NETWORK:60, FINANCIAL:55, BEHAVIORAL:45, DOCUMENT:40};
 
 /* ---------------- icons (inline, stroke) ---------------- */
@@ -694,7 +733,7 @@ function dossierTabIndicators(){
   return `
     <p class="hint" style="margin-bottom:14px">Each row is a persisted detector finding with its canonical evidence token. Expand a row to inspect the exact feature snapshot captured at scoring time.</p>
     ${Object.entries(byPillar).map(([pillar, list])=>`
-      <div class="subhead" style="color:${PILLAR_TINT[pillar]}">${esc(pillar)} · ${list.length} finding${list.length>1?'s':''}</div>
+      <div class="subhead" style="color:color-mix(in srgb,${PILLAR_TINT[pillar]} 66%,var(--ink))">${esc(pillar)} · ${list.length} finding${list.length>1?'s':''}</div>
       ${list.map(i=>rowInd(i)).join('')}`).join('')}`;
 }
 function rowInd(i){
@@ -1039,7 +1078,7 @@ function buildSvgGraph(net, svg, layout, interactive){
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d', `M ${s.x} ${s.y} Q ${mx+ox} ${my+oy} ${t.x} ${t.y}`);
     path.setAttribute('fill','none');
-    path.setAttribute('stroke', sig ? 'var(--terra)' : '#8294ac');
+    path.setAttribute('stroke', sig ? 'var(--terra)' : 'var(--grey)');
     path.dataset.baseWidth = sig ? Math.max(1.4, e.weight*2.6) : Math.max(1, e.weight*1.6);
     path.setAttribute('stroke-width', path.dataset.baseWidth);
     path.setAttribute('stroke-dasharray', sig ? '' : '5 4');
@@ -1098,7 +1137,7 @@ function buildSvgGraph(net, svg, layout, interactive){
         path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra-deep)' : 'var(--ink-2)');
         path.setAttribute('stroke-width', +path.dataset.baseWidth + 0.8);
       } else {
-        path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra)' : '#8294ac');
+        path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra)' : 'var(--grey)');
         path.setAttribute('stroke-width', path.dataset.baseWidth);
       }
     });
