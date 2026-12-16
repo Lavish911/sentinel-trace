@@ -5,336 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SENTINEL//TRACE — Special Investigation Unit Workstation</title>
 <meta name="description" content="Forensic insurance fraud intelligence: claim triage, entity dossiers, relationship networks, immutable event chains and SIU case management.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ============================================================
-   SENTINEL//TRACE — Editorial forensic design system
-   Warm paper ground, ink typography, semantic accents.
-   ============================================================ */
-:root{
-  --paper:#F6F3EC; --paper-deep:#EFEBE0; --surface:#FCFAF4; --surface-2:#F3EFE4;
-  --panel-line:#E4DECE; --line:#DAD3C1; --line-strong:#C9C1AC;
-  --ink:#242820; --ink-2:#474B3F; --ink-3:#6B6E5E; --faint:#8F8B79; --ghost:#B5AF9C;
-  --terra:#B85C43; --terra-deep:#A33B25; --terra-wash:#F3E1D8;
-  --amber:#BD8A33; --amber-wash:#F4EAD2;
-  --sage:#5F7A58; --sage-wash:#E4EAD9;
-  --plum:#74638C; --plum-wash:#EAE6F0;
-  --grey:#8D887B; --grey-wash:#ECEAE0;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
-  --focus:#242820;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
-::selection{background:var(--terra-wash)}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-input,select,textarea{font:inherit;color:inherit}
-svg{display:block}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:8px 14px;z-index:400}
-.skip-link:focus{left:12px;top:12px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.mast{position:sticky;top:0;z-index:200;background:var(--paper);border-bottom:1px solid var(--line-strong)}
-.mast-inner{max-width:1480px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:20px;height:62px}
-.wordmark{display:flex;align-items:baseline;gap:10px;text-decoration:none;white-space:nowrap}
-.wordmark .wm-main{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.01em}
-.wordmark .wm-sub{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase}
-.chip-row{display:flex;gap:8px;align-items:center;min-width:0;overflow:hidden}
-.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;padding:3px 9px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink-3);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.chip b{color:var(--ink-2);font-weight:600}
-.chip.ok .dot,.dot-ok{color:var(--sage)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.mast-nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.mast-nav::-webkit-scrollbar{display:none}
-.nav-item{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:4px;font-size:12.5px;font-weight:500;color:var(--ink-3);text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:background .15s,color .15s}
-.nav-item:hover{background:var(--surface-2);color:var(--ink)}
-.nav-item[aria-current="page"]{color:var(--ink);background:var(--surface);border-color:var(--line);font-weight:600}
-.nav-item svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.shell{max-width:1480px;margin:0 auto;padding:26px 28px 72px;min-height:calc(100vh - 62px)}
-.view{display:none}
-.view.on{display:block}
-.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:6px 0 26px;flex-wrap:wrap}
-.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
-.page-head h1{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.01em;line-height:1.12}
-.page-head .lede{color:var(--ink-3);max-width:60ch;margin-top:8px;font-size:13.5px}
-.head-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.rule{border:0;border-top:1px solid var(--line);margin:18px 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:6px}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--panel-line)}
-.card-h h2{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.card-b{padding:16px}
-.hint{font-size:11.5px;color:var(--faint)}
-.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:2px 8px;border-radius:3px;border:1px solid;background:var(--paper)}
-.badge.solid{border-color:transparent}
-.badge .bdot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.badge.t-terra{color:var(--terra);border-color:#D9A48F;background:var(--terra-wash)}
-.badge.t-terra-deep{color:var(--terra-deep);border-color:#CE9781;background:var(--terra-wash)}
-.badge.t-amber{color:#8A6420;border-color:#DDBE7C;background:var(--amber-wash)}
-.badge.t-sage{color:var(--sage);border-color:#A9BE9F;background:var(--sage-wash)}
-.badge.t-plum{color:var(--plum);border-color:#B7ABCC;background:var(--plum-wash)}
-.badge.t-grey{color:var(--ink-3);border-color:var(--line-strong);background:var(--surface-2)}
-.badge.t-ink{color:var(--ink-2);border-color:var(--line-strong);background:var(--surface-2)}
-.mono{font-family:var(--mono)}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.muted{color:var(--ink-3)}
-.faint{color:var(--faint)}
-.small{font-size:12px}
-.tiny{font-size:11px}
-.nowrap{white-space:nowrap}
-.hash{font-family:var(--mono);font-size:11px;color:var(--ink-3);word-break:break-all}
-.copy-btn{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--faint);border:1px solid transparent;border-radius:3px;padding:2px 6px}
-.copy-btn:hover{color:var(--ink);border-color:var(--line);background:var(--surface)}
-.copy-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:4px;font-size:12.5px;font-weight:600;letter-spacing:.02em;border:1px solid transparent;transition:all .15s;text-decoration:none}
-.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.btn-primary{background:var(--ink);color:var(--paper)}
-.btn-primary:hover{background:#161812}
-.btn-terra{background:var(--terra);color:#FDF7F3}
-.btn-terra:hover{background:var(--terra-deep)}
-.btn-ghost{border-color:var(--line-strong);color:var(--ink-2);background:var(--surface)}
-.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink)}
-.btn-sm{padding:5px 10px;font-size:11.5px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
-.input,.select,.textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:4px;padding:8px 11px;font-size:13px;width:100%}
-.input:focus,.select:focus,.textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
-.textarea{resize:vertical;min-height:88px}
-.select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6E5E' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
-.search-wrap{position:relative}
-.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--faint);fill:none;stroke-width:1.7;pointer-events:none}
-.search-wrap .input{padding-left:32px}
-.toolbar{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--panel-line)}
-.toolbar .field{min-width:170px}
-.pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{font-size:11.5px;font-weight:500;padding:5px 12px;border-radius:99px;border:1px solid var(--line);color:var(--ink-3);background:var(--surface);transition:all .15s}
-.pill:hover{border-color:var(--ink-3);color:var(--ink)}
-.pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
-.tbl-wrap{overflow-x:auto}
-table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tbl th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
-.tbl td{padding:10px 12px;border-bottom:1px solid var(--panel-line);vertical-align:middle}
-.tbl tbody tr:last-child td{border-bottom:0}
-tr.rowbtn{cursor:pointer;transition:background .12s}
-tr.rowbtn:hover{background:var(--surface-2)}
-tr.rowbtn.sel{background:#EFE7DA}
-th.sortable{cursor:pointer;user-select:none}
-th.sortable:hover{color:var(--ink-2)}
-th.sortable .arr{display:inline-block;margin-left:4px;font-size:8px}
-.numcell{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
-.center{text-align:center}
-.fld{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--panel-line);align-items:baseline}
-.fld:last-child{border-bottom:0}
-.fld dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px}
-.fld dd{font-size:12.5px;min-width:0;word-break:break-word}
-.fld dd .mono{font-size:11.5px}
-.kpi-band{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);overflow:hidden}
-.kpi{padding:18px 20px 15px;border-right:1px solid var(--panel-line);position:relative}
-.kpi:last-child{border-right:0}
-.kpi .k-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:6px}
-.kpi .k-label svg{width:13px;height:13px;stroke:var(--faint);fill:none;stroke-width:1.5}
-.kpi .k-val{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:-.01em;margin-top:6px;font-variant-numeric:tabular-nums}
-.kpi .k-val .unit{font-size:15px;color:var(--faint);font-family:var(--sans);font-weight:400;margin-left:2px}
-.kpi .k-sub{font-size:11px;color:var(--ink-3);margin-top:3px}
-.kpi .k-sub b{color:var(--ink-2);font-weight:600}
-.dist-bar{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid var(--line-strong)}
-.dist-bar>div{min-width:2px;position:relative;transition:width .4s ease}
-.dist-bar .seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:#fff;overflow:hidden;white-space:nowrap}
-.dist-legend{display:flex;gap:16px;margin-top:10px;flex-wrap:wrap}
-.dist-legend .dl{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-3)}
-.dist-legend .sw{width:9px;height:9px;border-radius:2px}
-.hbar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;padding:5px 0}
-.hbar-row .hb-name{font-size:11.5px;color:var(--ink-3);font-family:var(--mono);letter-spacing:.04em}
-.hbar-row .hb-track{height:12px;background:var(--surface-2);border-radius:3px;overflow:hidden;border:1px solid var(--panel-line)}
-.hbar-row .hb-fill{height:100%;border-radius:2px;min-width:2px}
-.hbar-row .hb-val{font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink-2)}
-.ledger{display:grid;grid-template-columns:repeat(6,1fr)}
-.ledger>div{padding:12px 16px;border-right:1px solid var(--panel-line)}
-.ledger>div:last-child{border-right:0}
-.ledger .l-label{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.ledger .l-val{font-family:var(--mono);font-size:15px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
-.sig{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--panel-line);text-decoration:none;border-radius:4px}
-.sig:last-child{border-bottom:0}
-.sig:hover{background:var(--surface-2)}
-.sig .s-rank{font-family:var(--serif);font-size:20px;color:var(--ghost);min-width:30px;text-align:center;padding-top:1px}
-.sig .s-main{min-width:0;flex:1}
-.sig .s-title{font-weight:600;font-size:13px}
-.sig .s-sub{font-size:11.5px;color:var(--ink-3);margin-top:1px}
-.sig .s-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
-.pager{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--panel-line);flex-wrap:wrap}
-.pager .p-info{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
-.pager .p-btns{display:flex;gap:6px}
-.state{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:46px 24px;gap:10px;color:var(--ink-3)}
-.state svg{width:30px;height:30px;stroke:var(--ghost);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.state .st-title{font-family:var(--serif);font-size:17px;color:var(--ink-2)}
-.state .st-sub{font-size:12.5px;max-width:44ch}
-.state .spin{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--terra);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.err-state{color:var(--terra-deep)}
-.err-state svg{stroke:var(--terra)}
-.banner{display:flex;gap:10px;align-items:flex-start;border:1px solid #DDB28F;background:#F6E7DC;color:var(--terra-deep);border-radius:5px;padding:10px 14px;font-size:12.5px;margin-bottom:14px}
-.banner .boa{font-weight:600;flex:none}
-.banner button{text-decoration:underline;font-weight:600;color:var(--terra-deep)}
-.banner.banner-neutral{border-color:var(--line-strong);background:var(--surface-2);color:var(--ink-3)}
-.banner.banner-neutral .boa{color:var(--ink-2)}
-.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center}
-.toast{background:var(--ink);color:var(--paper);border-radius:5px;padding:10px 16px;font-size:12.5px;display:flex;gap:9px;align-items:center;box-shadow:0 6px 24px rgba(36,40,32,.18);animation:toast-in .25s ease}
-.toast svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-.toast.err{background:var(--terra-deep)}
-.toast.ok svg{stroke:var(--sage-wash)}
-@keyframes toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.overlay{position:fixed;inset:0;background:rgba(36,40,32,.45);z-index:250;display:none;align-items:center;justify-content:center;padding:20px}
-.overlay.on{display:flex}
-.modal{background:var(--paper);border:1px solid var(--line-strong);border-radius:8px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(36,40,32,.3)}
-.modal-h{padding:18px 22px 14px;border-bottom:1px solid var(--panel-line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.modal-h h2{font-family:var(--serif);font-size:21px;font-weight:600}
-.modal-b{padding:20px 22px;display:flex;flex-direction:column;gap:14px}
-.modal-f{padding:14px 22px 20px;display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--panel-line)}
-.form-err{color:var(--terra-deep);font-size:12px;display:none;gap:6px;align-items:center}
-.form-err.on{display:flex}
-.form-err svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
-.x-btn{color:var(--faint);padding:4px;border-radius:4px}
-.x-btn:hover{color:var(--ink);background:var(--surface-2)}
-.dossier-head{border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);padding:20px 24px;display:flex;gap:28px;align-items:stretch;justify-content:space-between;flex-wrap:wrap}
-.dh-id .dh-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
-.dh-id h1{font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:.01em;margin:4px 0 8px}
-.dh-facts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.dh-facts .fact{font-size:12px;color:var(--ink-3);display:flex;gap:5px;align-items:center}
-.dh-facts .fact b{color:var(--ink-2);font-weight:600}
-.score-mod{display:flex;gap:22px;align-items:center;flex:none}
-.score-big{text-align:right}
-.score-big .sc{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
-.score-big .sc .of{font-size:15px;color:var(--faint);font-family:var(--sans)}
-.score-big .tierlbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;margin-top:5px;text-transform:uppercase}
-.breadcrumbs{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint);margin-bottom:14px;flex-wrap:wrap}
-.breadcrumbs a{color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-.breadcrumbs a:hover{color:var(--terra)}
-.breadcrumbs .sep{color:var(--ghost)}
-.dossier-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line-strong);margin-top:22px}
-.dtab{padding:10px 16px;font-size:12.5px;font-weight:500;color:var(--ink-3);border:1px solid transparent;border-bottom:0;border-radius:5px 5px 0 0;background:var(--paper-deep);margin-bottom:-1px;transition:color .15s;white-space:nowrap}
-.dtab:hover{color:var(--ink)}
-.dtab[aria-selected="true"]{background:var(--surface);border-color:var(--line-strong);border-bottom:1px solid var(--surface);color:var(--ink);font-weight:600}
-.dtab .cnt{font-family:var(--mono);font-size:10px;color:var(--faint);margin-left:5px}
-.dpanel{background:var(--surface);border:1px solid var(--line-strong);border-top:0;border-radius:0 0 6px 6px;padding:22px}
-.subhead{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.subhead::after{content:"";flex:1;border-top:1px solid var(--panel-line)}
-.exp-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--panel-line);background:none}
-.exp-head:hover .et-title{color:var(--terra)}
-.exp-row{border-bottom:1px solid var(--panel-line)}
-.exp-row:last-child{border-bottom:0}
-.exp-body{padding:4px 4px 14px 30px;display:none}
-.exp-row.open .exp-body{display:block}
-.chev{transition:transform .18s;width:12px;height:12px;stroke:var(--faint);fill:none;stroke-width:2;flex:none}
-.exp-row.open .chev{transform:rotate(90deg)}
-.et-title{font-weight:600;font-size:12.5px}
-.token-box{font-family:var(--mono);font-size:10.5px;background:var(--surface-2);border:1px solid var(--panel-line);border-radius:4px;padding:8px 10px;word-break:break-all;color:var(--ink-2)}
-.wf{display:flex;flex-direction:column;gap:9px}
-.wf-row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center}
-.wf-name{font-size:11px;font-family:var(--mono);letter-spacing:.05em;color:var(--ink-3)}
-.wf-track{height:14px;background:var(--surface-2);border:1px solid var(--panel-line);border-radius:3px;overflow:hidden;display:flex}
-.wf-seg{height:100%;min-width:2px}
-.wf-val{font-family:var(--mono);font-size:11px;text-align:right;color:var(--ink-2)}
-.net-grid{display:grid;grid-template-columns:290px minmax(0,1fr) 300px;gap:16px;align-items:stretch}
-.net-rail{display:flex;flex-direction:column;gap:12px}
-.net-quick{display:flex;flex-direction:column;max-height:420px;overflow:auto}
-.nq-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--panel-line);cursor:pointer;transition:background .12s;text-align:left;width:100%}
-.nq-item:hover{background:var(--surface-2)}
-.nq-item.sel{background:#EFE7DA}
-.nq-id{font-family:var(--mono);font-size:11px;font-weight:600}
-.nq-sub{font-size:10.5px;color:var(--faint)}
-.net-stage-wrap{position:relative}
-.net-stage{border:1px solid var(--line-strong);border-radius:6px;background:radial-gradient(circle at 1px 1px, rgba(36,40,32,.055) 1px, transparent 0);background-size:22px 22px;background-color:var(--surface);overflow:hidden;touch-action:none}
-.net-stage svg{width:100%;height:100%;cursor:grab}
-.net-stage svg.panning{cursor:grabbing}
-.net-toolbar{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:5}
-.net-tbtn{width:30px;height:30px;border-radius:4px;background:var(--paper);border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--ink-2);transition:all .12s;font-family:var(--mono);font-size:14px}
-.net-tbtn:hover{background:var(--surface-2);color:var(--ink)}
-.net-tbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
-.net-metrics{position:absolute;bottom:10px;left:10px;display:flex;gap:6px;z-index:5;flex-wrap:wrap}
-.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 4px 0}
-.legend .lg{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}
-.legend svg{width:14px;height:14px}
-g.node{cursor:pointer}
-g.node text{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3);pointer-events:none}
-g.node.dim{opacity:.22}
-g.node.hl .nshape{stroke-width:2.4 !important}
-g.node.sel .nshape{stroke:var(--ink) !important;stroke-width:2.6 !important}
-.node-detail{position:sticky;top:80px;align-self:start}
-.chain-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);overflow:hidden;margin-bottom:18px}
-.chain-stats>div{padding:13px 18px;border-right:1px solid var(--panel-line)}
-.chain-stats>div:last-child{border-right:0}
-.chain-stats .cs-label{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
-.chain-stats .cs-val{font-family:var(--mono);font-size:14px;font-weight:600;margin-top:4px;word-break:break-all}
-.evt{border:1px solid var(--panel-line);border-radius:6px;background:var(--surface);margin-bottom:10px;overflow:hidden}
-.evt-h{display:flex;gap:14px;align-items:center;padding:11px 14px;width:100%;text-align:left;transition:background .12s;flex-wrap:wrap}
-.evt-h:hover{background:var(--surface-2)}
-.evt-seq{font-family:var(--mono);font-size:10px;color:var(--faint);min-width:74px}
-.evt-type{font-weight:600;font-size:12.5px;min-width:190px}
-.evt-time{font-family:var(--mono);font-size:10.5px;color:var(--faint)}
-.evt-body{display:none;border-top:1px solid var(--panel-line);padding:14px 16px;background:var(--paper)}
-.evt.open .evt-body{display:block}
-.evt.open .evt-h{background:var(--surface-2)}
-.evt.open .chev{transform:rotate(90deg)}
-.chain-ok{color:var(--sage)}
-.chain-bad{color:var(--terra-deep)}
-.payoff-note{border-left:3px solid var(--plum);background:var(--plum-wash);padding:10px 14px;border-radius:0 4px 4px 0;font-size:12px;color:var(--ink-2)}
-.cases-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
-.case-detail{position:sticky;top:80px}
-.linklike{font-family:var(--mono);cursor:pointer}
-@media (max-width:1200px){
-  .kpi-band{grid-template-columns:repeat(2,1fr)}
-  .kpi:nth-child(2n){border-right:0}
-  .kpi{border-bottom:1px solid var(--panel-line)}
-  .net-grid{grid-template-columns:minmax(0,1fr)}
-  .net-quick{max-height:260px}
-  .cases-grid{grid-template-columns:1fr}
-  .case-detail{position:static}
-}
-@media (max-width:820px){
-  .mast-inner{padding:0 14px;height:auto;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
-  .mast-nav{margin-left:0;width:100%}
-  .shell{padding:18px 14px 60px}
-  .page-head h1{font-size:25px}
-  .chip-row{display:none}
-  .ledger{grid-template-columns:repeat(3,1fr)}
-  .ledger>div{border-bottom:1px solid var(--panel-line)}
-  .fld{grid-template-columns:112px 1fr}
-  .dossier-head{padding:16px}
-  .score-big .sc{font-size:34px}
-}
-</style>
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/cockpit.css">
 </head>
 <body>
-<a class="skip-link" href="#view-root">Skip to content</a>
-<noscript><div style="padding:20px;color:#242820">SENTINEL//TRACE requires JavaScript to query the REST API. The data API itself is unaffected: see <a href="/docs">/docs</a>.</div></noscript>
+<a class="skip-link" href="#view-root" onclick="event.preventDefault();document.getElementById('view-root').focus()">Skip to content</a>
+<noscript><div style="padding:20px">SENTINEL//TRACE requires JavaScript to query the REST API. The data API itself is unaffected: see <a href="/docs">/docs</a>.</div></noscript>
 
 <header class="mast">
   <div class="mast-inner">
-    <a class="wordmark" href="#/overview">
-      <span class="wm-main">SENTINEL // TRACE</span>
-      <span class="wm-sub">Forensic Fraud Intelligence Cockpit</span>
+    <a class="wordmark" href="#/overview" aria-label="SENTINEL // TRACE" title="Forensic Fraud Intelligence Cockpit">
+      <img width="32" height="36" src="/static/mark.svg" alt="">
+      <span>SENTINEL<b>//</b>TRACE</span>
     </a>
-    <div class="chip-row" id="mast-chips" aria-hidden="true">
-      <span class="chip" id="chip-baseline"><b>ARCH-ST-010.3 VERIFIED</b></span>
-      <span class="chip" id="chip-schema"><span class="dot" id="chip-schema-dot"></span><span id="chip-schema-txt">schema…</span></span>
-      <span class="chip" id="chip-merkle" title="Sequential ST-EVT-V2 cryptographic hash chain tip hash">Chain Tip …</span>
-    </div>
     <nav class="mast-nav" aria-label="Primary">
-      <a class="nav-item" href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5m4 5V8m4 8v-3"/></svg>Overview</a>
-      <a class="nav-item" href="#/claims" data-nav="claims"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM14 4v4h4M10 12h5m-5 4h5"/></svg>Claims Desk</a>
+      <a class="nav-item" href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+      <a class="nav-item" href="#/claims" data-nav="claims"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7zM14 4v4h4M10 12h5m-5 4h5"/></svg>Claims desk</a>
       <a class="nav-item" href="#/network" data-nav="network"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M11 8l-4 8m6-8l4 8M7.5 18h9"/></svg>Network</a>
-      <a class="nav-item" href="#/chain" data-nav="chain"><svg viewBox="0 0 24 24"><path d="M9 15l-3-3 3-3m6 0l3 3-3 3M9 12h6"/></svg>Event Chain</a>
-      <a class="nav-item" href="#/cases" data-nav="cases"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM4 8l2-4h12l2 4M10 12h4"/></svg>SIU Cases</a>
+      <a class="nav-item" href="#/chain" data-nav="chain"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Event chain</a>
+      <a class="nav-item" href="#/cases" data-nav="cases"><svg viewBox="0 0 24 24"><path d="M4 8h16v11H4zM4 8l2-4h12l2 4M10 12h4"/></svg>SIU cases</a>
     </nav>
+    <div class="mast-tools">
+      <button id="quick-search" title="Find claims ( / )" aria-label="Find claims" aria-keyshortcuts="/">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><kbd>/</kbd>
+      </button>
+      <a class="system-status" id="schema-health" href="/api/v1/health" target="_blank" rel="noopener" aria-live="polite">Checking schema</a>
+    </div>
   </div>
 </header>
 
-<div class="shell">
+<main class="shell" id="view-root" tabindex="-1">
   <!-- ============ A. INTELLIGENCE OVERVIEW ============ -->
   <section class="view" id="view-overview" aria-labelledby="ov-h"></section>
   <!-- ============ B. CLAIM INVESTIGATION DESK ============ -->
@@ -347,15 +47,25 @@ g.node.sel .nshape{stroke:var(--ink) !important;stroke-width:2.6 !important}
   <section class="view" id="view-chain" aria-labelledby="m-h"></section>
   <!-- ============ F. SIU CASE MANAGEMENT ============ -->
   <section class="view" id="view-cases" aria-labelledby="siu-h"></section>
-</div>
+</main>
 
-<footer style="max-width:1480px;margin:0 auto;padding:18px 28px 34px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--faint)">
-  <span>SENTINEL//TRACE · All figures queried live from the operational dataset (<span id="foot-baseline">ARCH-ST dataset</span>). Ground-truth labels are physically isolated and never rendered.</span>
-  <span><a href="/docs" style="color:var(--ink-2)">API docs</a> · <a href="/redoc" style="color:var(--ink-2)">ReDoc</a> · <a href="#/overview" style="color:var(--ink-2)">Overview</a></span>
+<footer>
+  <span>SENTINEL//TRACE &nbsp; · &nbsp; Local synthetic portfolio &nbsp; · &nbsp; <span id="foot-baseline"></span></span>
+  <span><a href="/docs">API docs</a> &nbsp; · &nbsp; <a href="/redoc">ReDoc</a></span>
 </footer>
 
+<dialog id="finder" aria-label="Find claims">
+  <form id="finder-form">
+    <label for="finder-input">Find claims</label>
+    <button type="button" class="x-btn" aria-label="Close search" onclick="this.closest('dialog').close()">✕</button>
+    <input id="finder-input" type="search" class="input" placeholder="Claim ID, claimant or policy ID" autocomplete="off" autofocus>
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+  <div id="finder-results" aria-live="polite"></div>
+</dialog>
+
 <!-- Create investigation modal -->
-<div class="overlay" id="case-overlay" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+<dialog class="overlay" id="case-overlay" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
   <div class="modal">
     <div class="modal-h">
       <div>
@@ -391,8 +101,8 @@ g.node.sel .nshape{stroke:var(--ink) !important;stroke-width:2.6 !important}
         <input class="input mono" id="cf-assignee" value="SIU-AGENT-001">
       </div>
       <div class="field">
-        <label for="cf-notes">Case summary notes <span style="text-transform:none">· minimum 5 characters</span></label>
-        <textarea class="textarea" id="cf-notes" required minlength="5" placeholder="Suspicious pattern observed, ordinance of indicators, and why this claim warrants an SIU file."></textarea>
+        <label for="cf-notes">Case summary <span style="text-transform:none">· minimum 5 characters</span></label>
+        <textarea class="textarea" id="cf-notes" required minlength="5" placeholder="Describe the evidence and why this claim needs review."></textarea>
       </div>
       <div class="form-err" id="cf-err" role="alert"></div>
     </form>
@@ -401,7 +111,7 @@ g.node.sel .nshape{stroke:var(--ink) !important;stroke-width:2.6 !important}
       <button class="btn btn-terra" id="case-submit">Create case file</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script>
@@ -430,7 +140,7 @@ const STATUS_BADGES = {APPROVED:'t-sage',PAID:'t-sage',PARTIALLY_PAID:'t-amber',
   P1_CRITICAL:'t-terra-deep',P2_HIGH:'t-terra',P3_STANDARD:'t-grey',BLOCKED_INVALID_RECIPIENT:'t-terra-deep',AUTHORIZED:'t-plum',DISBURSED:'t-sage',REVERSED_CLAWBACK:'t-amber',CANCELLED:'t-grey',
   CONFIRMED_FRAUD:'t-terra-deep',CLEARED_BENIGN:'t-sage',INSUFFICIENT_EVIDENCE:'t-grey',SUSPENDED:'t-terra',IN_NETWORK:'t-sage',OUT_OF_NETWORK:'t-grey'};
 const statusBadge = (s, label) => `<span class="badge ${STATUS_BADGES[s]||'t-grey'}">${esc(label||titleCase(s)||'—')}</span>`;
-const PILLAR_TINT = {NETWORK:'#74638C', FINANCIAL:'#5F7A58', BEHAVIORAL:'#BD8A33', DOCUMENT:'#8D887B'};
+const PILLAR_TINT = {NETWORK:'#ffbc54', FINANCIAL:'#53dcbc', DOCUMENT:'#81acff', BEHAVIORAL:'#bc9afc'};
 const PILLAR_CAP = {NETWORK:60, FINANCIAL:55, BEHAVIORAL:45, DOCUMENT:40};
 
 /* ---------------- icons (inline, stroke) ---------------- */
@@ -486,7 +196,7 @@ const renderError = (err, retryFnName, hint) => `<div class="state err-state" ro
 /* ---------------- global state ---------------- */
 const State = {
   dashboard: null, health: null,
-  claims: {search:'', tier:'ALL', status:'ALL', scenario:'', page:0, size:50, total:0, items:[], sortKey:null, sortDir:1, loading:false},
+  claims: {search:'', tier:'ALL', status:'ALL', scenario:'', pillar:'', line:'', page:0, size:50, total:0, items:[], sortKey:null, sortDir:1, loading:false},
   dossier: {claimId:null, tab:'dossier', data:null},
   network: {claimId:null},
   chain: {claimId:null, events:null, types:[]},
@@ -500,34 +210,57 @@ async function loadGlobal(){
     api('/dashboard/stats').catch(e=>{ console.warn('dashboard stats:', e); return null; }),
     api('/health').catch(()=>null),
   ]);
-  State.dashboard = dash; State.health = health;
-  if(dash){
-    const tip = dash.tip_event_hash || dash.merkle_root || '';
-    $('#chip-merkle').textContent = 'Chain Tip ' + (tip ? tip.slice(0,12) + '…' : '—');
-    $('#chip-merkle').title = `ST-EVT-V2 sequential tip hash: ${tip} (Tip Seq #${dash.event_chain?.tip_sequence_no || dash.entities?.immutable_events || 19675})`;
-    $('#foot-baseline').textContent = dash.dataset_baseline;
-  }
-  if(health){
-    const ok = !!health.schema_verified;
-    const digest = health.schema_digest || '';
-    if(ok){
-      $('#chip-baseline').innerHTML = `<b>${esc(health.schema_baseline)} VERIFIED</b>`;
-      $('#chip-baseline').style.borderColor = 'var(--sage)';
-    } else {
-      $('#chip-baseline').innerHTML = `<b style="color:var(--terra)">${esc(health.schema_baseline||'SCHEMA')} UNVERIFIED</b>`;
-      $('#chip-baseline').style.borderColor = 'var(--terra)';
-    }
-    $('#chip-schema-dot').className = 'dot ' + (ok ? 'dot-ok' : 'dot-fail');
-    $('#chip-schema-txt').innerHTML = `ST-SCHEMA <span style="color:${ok?'var(--sage)':'var(--terra)'}">${ok?'OK':'FAIL'}</span> · ${esc(digest.slice(0,8))||'—'}`;
-    $('#chip-schema').title = ok
-      ? `Canonical ${health.schema_baseline} schema verified (12 tables, 27 triggers, digest ${digest})`
-      : `Schema mismatch or unverified: Tables: ${health.table_count}/12, Triggers: ${health.trigger_count}/27. Digest: ${digest}`;
-  } else {
-    $('#chip-baseline').innerHTML = `<b style="color:var(--terra)">DATABASE OFFLINE</b>`;
-    $('#chip-baseline').style.borderColor = 'var(--terra)';
-    $('#chip-schema-txt').innerHTML = `ST-SCHEMA <span style="color:var(--terra)">FAIL</span>`;
+  State.dashboard = dash;
+  State.health = health;
+  $('#foot-baseline').textContent = dash?.dataset_baseline || 'Dataset unavailable';
+  const status = $('#schema-health');
+  status.classList.toggle('verified', !!health?.schema_verified);
+  status.classList.toggle('failed', !health?.schema_verified);
+  status.textContent = health?.schema_verified ? 'Schema verified' : health ? 'Schema mismatch' : 'Health unavailable';
+  const baseline = health?.schema_verified && health.schema_baseline === 'ARCH-ST-010.3'
+    ? 'ARCH-ST-010.3 VERIFIED'
+    : `${health?.schema_baseline || 'Schema'} ${health?.schema_verified?'VERIFIED':'UNVERIFIED'}`;
+  status.title = health ? `${baseline} · ${health.table_count} tables · ${health.trigger_count} triggers` : 'Health check unavailable';
+  return dash;
+}
+
+const finder = $('#finder');
+const finderInput = $('#finder-input');
+const results = $('#finder-results');
+let finderTimer, finderRequest = 0;
+function openFinder(){
+  finder.showModal();
+  finderInput.select();
+  searchFinder();
+}
+async function searchFinder(){
+  const q = finderInput.value.trim(), request = ++finderRequest;
+  try {
+    const data = await api('/claims?limit=5&search='+encodeURIComponent(q));
+    if(request!==finderRequest || q!==finderInput.value.trim()) return;
+    results.innerHTML = `<p class="hint">${q?fmtNum(data.total)+' matches':'Highest-risk claims'}</p>` +
+      data.items.map(c=>`<a href="#/claims/${esc(c.claim_id)}"><span>${esc(c.claimant_name)}<small>${esc(c.claim_id)}</small></span>${riskBadge(c.latest_risk_tier)}</a>`).join('');
+  } catch(e){
+    if(request===finderRequest) results.textContent = 'Search unavailable. Try again.';
   }
 }
+$('#quick-search').onclick = openFinder;
+document.addEventListener('keydown', e=>{
+  if(e.key!=='/' || e.ctrlKey || e.altKey || e.metaKey || e.target.matches('input,textarea,select,[contenteditable]') || finder.open || $('#case-overlay').classList.contains('on')) return;
+  e.preventDefault();
+  openFinder();
+});
+finderInput.oninput = () => {
+  clearTimeout(finderTimer);
+  results.textContent = '';
+  finderTimer = setTimeout(searchFinder,180);
+};
+$('#finder-form').onsubmit = e=>{
+  e.preventDefault();
+  finder.close();
+  reviewClaims({search:finderInput.value.trim()});
+};
+results.onclick = e=>{ if(e.target.closest('a')) finder.close(); };
 
 /* ================================================================
    HASH ROUTER — #/overview #/claims #/claims/:id #/network[:claim] #/chain[:claim] #/cases[:id]
@@ -541,12 +274,22 @@ function parseRoute(){
 function nav(path){ location.hash = path; }
 function route(){
   sesToken++;
+  clearTimeout(claimsSearchTimer);
+  clearTimeout(netSearchTimer);
+  if(finder.open) finder.close();
+  if($('#case-overlay').open) closeCaseModal();
   const { view, rest } = parseRoute();
+  if(rest[0] && !/^[a-z0-9_-]+$/i.test(rest[0])){
+    rest[0] = 'UNKNOWN';
+  }
   $$('.nav-item').forEach(a=>{
     const on = a.dataset.nav === view || ((view==='dossier' || (view==='claims'&&rest[0])) && a.dataset.nav === 'claims');
     if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
   $$('.view').forEach(v => v.classList.remove('on'));
+  // Only the visible dossier or case may own the case form's control IDs.
+  if(view!=='cases') $('#view-cases').replaceChildren();
+  if(view!=='dossier' && !(view==='claims' && rest[0])) $('#view-dossier').replaceChildren();
   const activeView = (view === 'claims' && rest[0]) ? 'dossier' : view;
   const el = $('#view-' + activeView); if(el) el.classList.add('on');
   window.scrollTo({top:0});
@@ -559,130 +302,9 @@ function route(){
 }
 window.addEventListener('hashchange', route);
 
-/* ================================================================
-   A. INTELLIGENCE OVERVIEW
-   ================================================================ */
-function timeAgo(iso){
-  const d = new Date(iso), now = new Date();
-  const s = (now - d)/1000;
-  if (isNaN(s)) return '—';
-  if (s < 90) return 'moments ago';
-  const m = s/60; if (m < 60) return Math.round(m) + ' min ago';
-  const h = m/60; if (h < 24) return Math.round(h) + ' h ago';
-  return Math.round(h/24) + ' days ago';
-}
-
-async function renderOverview(){
-  const T = sesToken; const root = $('#view-overview');
-  root.innerHTML = `
-    <div class="page-head">
-      <div>
-        <div class="eyebrow">Intelligence Overview</div>
-        <h1 id="ov-h">The desk where fraud becomes evidence</h1>
-        <p class="lede">Live figures from the operational knowledge graph — claims, entities, relation networks and the immutable event ledger that records every transition. Ground-truth labels remain quarantined outside this workspace.</p>
-      </div>
-      <div class="head-meta">
-        <button class="btn btn-ghost" onclick="refreshOverview()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v4h-4"/></svg>Refresh</button>
-        <a class="btn btn-primary" href="#/claims">Open the desk ${I.arrowR}</a>
-      </div>
-    </div>
-    <div id="ov-body">${renderLoading('Reading dashboard aggregates.')}</div>`;
-
-  let dash = State.dashboard;
-  if(!dash){ dash = await api('/dashboard/stats').catch(e => { if(T===sesToken) $('#ov-body').innerHTML = renderError(e, 'refreshOverview', 'Confirm the backend is running at :8000.'); return null; }); State.dashboard = dash; }
-  if(T !== sesToken || !dash) return;
-  let healthNow = State.health;
-  if(!healthNow){ healthNow = await api('/health').catch(()=>null); State.health = healthNow; }
-  if(T !== sesToken) return;
-  const rt = dash.risk_tiers, fin = dash.financials, ent = dash.entities, ind = dash.indicators;
-  const highValue = (rt.CRITICAL||0) + (rt.HIGH||0);
-  const openCases = await api('/investigations?limit=100').catch(()=>({items:[]}));
-  if(T !== sesToken) return;
-  const statusOpen = {}; openCases.items.forEach(i => statusOpen[i.investigation_status] = (statusOpen[i.investigation_status]||0)+1);
-  const recentCases = openCases.items.slice().sort((a,b)=>String(b.updated_at_utc).localeCompare(String(a.updated_at_utc))).slice(0,4);
-  const riskTotal = dash.total_claims || 1;
-
-  root.querySelector('#ov-body').innerHTML = `
-    <div class="kpi-band" role="list" aria-label="Operational totals">
-      <div class="kpi" role="listitem"><div class="k-label">${I.layers}Monitored claims</div><div class="k-val">${fmtNum(dash.total_claims)}</div><div class="k-sub"><b>${fmtNum(highValue)}</b> at HIGH or CRITICAL tier</div></div>
-      <div class="kpi" role="listitem"><div class="k-label">${I.ledger}Claimed exposure</div><div class="k-val">$${(fin.total_claimed_dollars/1e6).toFixed(2)}<span class="unit">M</span></div><div class="k-sub">Approved so far <b>${fmtCompact(fin.total_approved_dollars)}</b></div></div>
-      <div class="kpi" role="listitem"><div class="k-label">${I.shield}Fraud indicators</div><div class="k-val">${fmtNum(ind.total_persisted)}</div><div class="k-sub">Network-dominant · <b>${fmtNum(ind.by_pillar.NETWORK||0)}</b> NETWORK pillar</div></div>
-      <div class="kpi" role="listitem"><div class="k-label"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 11h5m-5 4h5"/></svg>SIU investigations</div><div class="k-val">${fmtNum(ent.investigations)}</div><div class="k-sub"><b>${fmtNum(statusOpen.OPEN||0)}</b> OPEN · ${fmtNum(statusOpen.CLOSED_CONFIRMED_FRAUD||0)} confirmed fraud</div></div>
-      <div class="kpi" role="listitem"><div class="k-label">${I.nodesI}Relationship edges</div><div class="k-val">${fmtNum(ent.relationship_edges)}</div><div class="k-sub"><b>${fmtNum(ent.immutable_events)}</b> immutable ledger events</div></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px" class="ov-grid">
-      <div class="card">
-        <div class="card-h"><h2>Risk distribution · ${fmtNum(dash.total_claims)} claims</h2><a href="#/claims" class="btn btn-ghost btn-sm">Triage queue ${I.arrowR}</a></div>
-        <div class="card-b">
-          <div class="dist-bar" role="img" aria-label="Risk distribution: ${rt.LOW||0} low, ${rt.MEDIUM||0} medium, ${rt.HIGH||0} high, ${rt.CRITICAL||0} critical">
-            <div class="seg" style="width:${(rt.LOW||0)/riskTotal*100}%;background:var(--sage)" title="LOW · ${fmtNum(rt.LOW)}">${(rt.LOW||0)/riskTotal>0.08?fmtNum(rt.LOW):''}</div>
-            <div class="seg" style="width:${(rt.MEDIUM||0)/riskTotal*100}%;background:var(--amber)" title="MEDIUM · ${fmtNum(rt.MEDIUM)}"></div>
-            <div class="seg" style="width:${(rt.HIGH||0)/riskTotal*100}%;background:var(--terra)" title="HIGH · ${fmtNum(rt.HIGH)}">${(rt.HIGH||0)/riskTotal>0.05?fmtNum(rt.HIGH):''}</div>
-            <div class="seg" style="width:${(rt.CRITICAL||0)/riskTotal*100}%;background:var(--terra-deep)" title="CRITICAL · ${fmtNum(rt.CRITICAL)}"></div>
-          </div>
-          <div class="dist-legend">
-            <span class="dl"><span class="sw" style="background:var(--sage)"></span>LOW ${fmtNum(rt.LOW||0)}</span>
-            <span class="dl"><span class="sw" style="background:var(--amber)"></span>MEDIUM ${fmtNum(rt.MEDIUM||0)}</span>
-            <span class="dl"><span class="sw" style="background:var(--terra)"></span>HIGH ${fmtNum(rt.HIGH||0)}</span>
-            <span class="dl"><span class="sw" style="background:var(--terra-deep)"></span>CRITICAL ${fmtNum(rt.CRITICAL||0)}</span>
-          </div>
-          <div class="rule"></div>
-          <div class="subhead">Financial ledger reconciliation</div>
-          <div class="ledger" style="border:1px solid var(--panel-line);border-radius:4px">
-            <div><div class="l-label">Claimed</div><div class="l-val">${fmtCompact(fin.total_claimed_dollars)}</div></div>
-            <div><div class="l-label">Payout cap</div><div class="l-val">${fmtCompact(fin.total_payout_cap_dollars)}</div></div>
-            <div><div class="l-label">Approved</div><div class="l-val">${fmtCompact(fin.total_approved_dollars)}</div></div>
-            <div><div class="l-label">Disbursed</div><div class="l-val">${fmtCompact(fin.total_disbursed_dollars)}</div></div>
-            <div><div class="l-label">Clawed back</div><div class="l-val" style="color:var(--amber)">${fmtCompact(fin.total_clawed_back_dollars)}</div></div>
-            <div><div class="l-label">Net paid</div><div class="l-val" style="color:var(--sage)">${fmtCompact(fin.total_net_paid_dollars)}</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-h"><h2>Priority case signals</h2><a href="#/cases" class="btn btn-ghost btn-sm">All cases ${I.arrowR}</a></div>
-        <div class="card-b" style="padding-top:6px">
-          ${recentCases.length === 0 ? renderEmptyRaw('No investigations on file','Create one from any claim dossier.') : recentCases.map(i=>`
-            <a class="sig" href="#/cases/${esc(i.investigation_id)}">
-              <span class="s-rank">${riskBadge(i.claim_risk_tier)}</span>
-              <span class="s-main">
-                <span class="s-title">${esc(i.investigation_id)} · ${esc(i.primary_claim_id)}</span>
-                <span class="s-sub">${esc(i.assigned_investigator_id)} · exposure ${fmtMoney(i.estimated_exposure_dollars)} · updated ${timeAgo(i.updated_at_utc)}</span>
-              </span>
-              <span class="s-right">${statusBadge(i.investigation_status)}<span class="tiny mono" style="color:var(--faint)">${esc(i.priority)}</span></span>
-            </a>`).join('')}
-        </div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px" class="ov-grid2">
-      <div class="card">
-        <div class="card-h"><h2>Indicator composition</h2><span class="hint">${fmtNum(ind.total_persisted)} persisted across 15 detectors</span></div>
-        <div class="card-b">
-          ${['NETWORK','FINANCIAL','BEHAVIORAL','DOCUMENT'].map(p=>{
-            const v = ind.by_pillar[p]||0, max = ind.total_persisted||1;
-            return `<div class="hbar-row"><span class="hb-name">${p}</span><div class="hb-track"><div class="hb-fill" style="width:${v/max*100}%;background:${PILLAR_TINT[p]}"></div></div><span class="hb-val">${fmtNum(v)}</span></div>`;
-          }).join('')}
-          <p class="hint" style="margin-top:10px">Persisted after Stage-3 exact deduplication of raw detector findings down to the operational table contract.</p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-h"><h2>System integrity</h2><span class="hint">tie-to-database guarantees</span></div>
-        <div class="card-b" style="font-size:12.5px;display:flex;flex-direction:column;gap:8px">
-          <div class="fld" style="grid-template-columns:170px 1fr"><dt>Dataset baseline</dt><dd class="mono">${esc(dash.dataset_baseline)}</dd></div>
-          <div class="fld" style="grid-template-columns:170px 1fr"><dt>Schema digest</dt><dd class="hash">${esc(State.health?.schema_digest||'—')} ${State.health?.schema_digest?`<button class="copy-btn" onclick="copyText('${esc(State.health.schema_digest)}','Digest')" aria-label="Copy schema digest">${I.copy}copy</button>`:''}</dd></div>
-          <div class="fld" style="grid-template-columns:170px 1fr"><dt>Chain tip hash</dt><dd class="hash">${esc(dash.tip_event_hash||dash.merkle_root||'—')} <button class="copy-btn" onclick="copyText('${esc(dash.tip_event_hash||dash.merkle_root||'')}','Tip hash')" aria-label="Copy chain tip hash">${I.copy}copy</button></dd></div>
-          <div class="fld" style="grid-template-columns:170px 1fr"><dt>Immutable events</dt><dd class="mono num">${fmtNum(ent.immutable_events)} sequential events (ST-EVT-V2)</dd></div>
-          <div class="fld" style="grid-template-columns:170px 1fr"><dt>Verification status</dt><dd>${State.health?.schema_verified ? `<span class="badge badge-ok">VERIFIED · ARCH-ST-010.3 COMPLIANT (12 tables, 27 triggers)</span>` : `<span class="badge badge-fail">UNVERIFIED · ${esc(State.health?.details||'Schema mismatch')}</span>`}</dd></div>
-        </div>
-      </div>
-    </div>
-
-    <style>@media(max-width:1200px){.ov-grid,.ov-grid2{grid-template-columns:1fr!important}.ledger{grid-template-columns:repeat(3,1fr)}}</style>`;
-}
-function refreshOverview(){ renderOverview(); }
-
+</script>
+<script src="/static/overview.js"></script>
+<script>
 /* ================================================================
    B. CLAIM INVESTIGATION DESK
    ================================================================ */
@@ -695,20 +317,24 @@ function claimsQuery(page){
   if(c.status !== 'ALL') p.set('claim_status', c.status);
   if(c.scenario) p.set('scenario', c.scenario);
   if(c.search) p.set('search', c.search);
+  if(c.line) p.set('line_of_business', c.line);
+  if(c.pillar) p.set('pillar', c.pillar);
   return '/claims?' + p.toString();
 }
 
+let queueRequest = 0;
 async function loadClaims(page){
+  const request = ++queueRequest;
   const T = sesToken; const c = State.claims;
   c.page = page; c.loading = true;
   renderClaimsTable();
   try {
     const data = await api(claimsQuery(page));
-    if (T !== sesToken) return;
+    if (T !== sesToken || request !== queueRequest) return;
     c.items = data.items; c.total = data.total; c.loading = false;
     renderClaimsTable();
   } catch(e){
-    if (T !== sesToken) return;
+    if (T !== sesToken || request !== queueRequest) return;
     c.items = []; c.total = 0; c.loading = false;
     renderClaimsTable(e);
   }
@@ -721,9 +347,9 @@ function renderClaimsDesk(){
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><span>Claims desk</span></div>
     <div class="page-head">
       <div>
-        <div class="eyebrow">Claim Investigation Desk</div>
-        <h1 id="cl-h">Triage the queue, open the dossier</h1>
-        <p class="lede">Every claim in the operational dataset, ranked by the deterministic 10-stage IEF score. Select a row to pull the full multi-entity dossier.</p>
+        <div class="eyebrow">Triage queue</div>
+        <h1 id="cl-h">Claims desk</h1>
+        <p class="lede">Select a claim to review its evidence. Each matching claim appears once.</p>
       </div>
       <div class="head-meta"><span class="chip" id="desk-count">querying…</span></div>
     </div>
@@ -739,15 +365,24 @@ function renderClaimsDesk(){
           </select></div>
         <div class="field"><label for="claim-status">Claim status</label>
           <select class="select" id="claim-status"><option value="ALL">All statuses</option></select></div>
+        <div class="field"><label for="claim-pillar">Indicator pillar</label>
+          <select class="select" id="claim-pillar"><option value="">All pillars</option>
+            ${PILLARS.map(p=>`<option value="${p}" ${p===c.pillar?'selected':''}>${titleCase(p)}</option>`).join('')}
+          </select></div>
+        <div class="field"><label for="claim-line">Business line</label>
+          <select class="select" id="claim-line"><option value="">All lines</option>
+            ${Object.entries(LINES).map(([l,label])=>`<option value="${l}" ${l===c.line?'selected':''}>${label}</option>`).join('')}
+          </select></div>
         <div class="field"><label for="claim-size">Rows</label>
           <select class="select" id="claim-size">${[25,50,100].map(n=>`<option ${c.size===n?'selected':''}>${n}</option>`).join('')}</select></div>
       </div>
       <div class="pills" style="padding:10px 16px;border-bottom:1px solid var(--panel-line)" role="group" aria-label="Scenario lenses">
-        <button class="pill ${!c.scenario?'on':''}" data-scenario="" onclick="setScenario(this)">All claims</button>
-        <button class="pill ${c.scenario==='yf_neg_5'?'on':''}" data-scenario="yf_neg_5" onclick="setScenario(this)">YF-NEG-5 · shared address</button>
+        <button class="pill ${!c.scenario?'on':''}" data-scenario="" onclick="setScenario(this)">All addresses</button>
+        <button class="pill ${c.scenario==='yf_neg_5'?'on':''}" data-scenario="yf_neg_5" onclick="setScenario(this)">Shared address · YF-NEG-5</button>
+        <button class="jump" style="margin-left:auto" onclick="reviewClaims()">Clear filters</button>
       </div>
       <div id="claims-table"></div>
-      <p class="hint" style="padding:10px 16px;border-top:1px solid var(--panel-line)">Ordering follows the API contract (score descending, claim ID ascending as tiebreak). Column sorts apply within the currently loaded page.</p>
+      <p class="hint" style="padding:10px 16px;border-top:1px solid var(--panel-line)">The queue starts with the highest IEF score. Column sorting applies to the current page.</p>
     </div>`;
 
   const searchEl = $('#claim-search');
@@ -756,30 +391,20 @@ function renderClaimsDesk(){
     claimsSearchTimer = setTimeout(()=>{ State.claims.search = searchEl.value.trim(); loadClaims(0); }, 320);
   });
   $('#claim-tier').addEventListener('change', e=>{ State.claims.tier = e.target.value; loadClaims(0); });
+  $('#claim-pillar').onchange = e=>{ c.pillar=e.target.value; loadClaims(0); };
+  $('#claim-line').onchange = e=>{ c.line=e.target.value; loadClaims(0); };
   $('#claim-size').addEventListener('change', e=>{ State.claims.size = +e.target.value; loadClaims(0); });
   const sel = $('#claim-status');
   sel.addEventListener('change', e=>{ State.claims.status = e.target.value; loadClaims(0); });
-  if(State.dashboard?.claim_statuses){
-    Object.keys(State.dashboard.claim_statuses).sort().forEach(s=>{
-      const o = document.createElement('option'); o.value = s; o.textContent = titleCase(s); sel.appendChild(o);
-    });
-    sel.value = State.claims.status;
-  } else {
-    api('/dashboard/stats').then(d=>{
-      State.dashboard = d;
-      if($('#claim-status') === sel){
-        Object.keys(d.claim_statuses).sort().forEach(s=>{
-          const o = document.createElement('option'); o.value = s; o.textContent = titleCase(s); sel.appendChild(o);
-        });
-        sel.value = State.claims.status;
-      }
-    }).catch(()=>{});
+  for(const status of ['APPROVED','DENIED','PARTIALLY_PAID','SIU_HOLD','SUBMITTED']){
+    sel.add(new Option(titleCase(status),status));
   }
+  sel.value = c.status;
   loadClaims(0);
 }
 function setScenario(el){
   State.claims.scenario = el.dataset.scenario || '';
-  $$('#view-claims .pills .pill').forEach(p => p.classList.toggle('on', p === el && !!el.dataset.scenario));
+  $$('#view-claims .pills .pill').forEach(p => p.classList.toggle('on', p === el));
   loadClaims(0);
 }
 function sortPage(key){
@@ -801,7 +426,7 @@ function renderClaimsTable(err){
   const c = State.claims;
   $('#desk-count').textContent = c.loading ? 'querying…' : `${fmtNum(c.total)} claim${c.total===1?'':'s'} match${c.total===1?'es':''}`;
   if(err){ host.innerHTML = renderError(err, 'reloadClaims'); return; }
-  if(c.loading && !c.items.length){ host.innerHTML = renderLoading('Fetching triage queue.'); return; }
+  if(c.loading){ host.innerHTML = renderLoading('Fetching triage queue.'); return; }
   if(!c.items.length){
     host.innerHTML = renderEmptyRaw('No claims match these filters',
       c.search && c.search.length ? `Nothing matches “${c.search}”. Try a claim ID like CLM-2026-000001.` : 'Loosen the search, tier, or scenario filters.');
@@ -857,7 +482,8 @@ async function openDossier(claimId){
   const T = sesToken;
   const root = $('#view-dossier');
   if(!claimId){ nav('claims'); return; }
-  State.dossier.claimId = claimId; State.dossier.tab = State.dossier.tab || 'dossier';
+  const tab = State.dossier.claimId === claimId ? State.dossier.tab : 'dossier';
+  State.dossier = {claimId, tab, data:null};
   root.innerHTML = `
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><a href="#/claims">Claims desk</a><span class="sep">/</span><span class="mono">${esc(claimId)}</span></div>
     <div id="dossier-body">${renderLoading('Assembling dossier for ' + claimId + '.')}</div>`;
@@ -869,18 +495,18 @@ async function openDossier(claimId){
     // secondary fetches fill their tabs lazily
     api('/claims/' + encodeURIComponent(claimId) + '/indicators').then(d=>{
       if(T===sesToken && State.dossier.claimId===claimId){ State.dossier.indicators = d; paintIndicatorCount(d.length); if(State.dossier.tab==='indicators') paintDossierTab(); }
-    }).catch(e=>{ State.dossier.indicators_error = e; paintIndicatorCount(null); if(State.dossier.tab==='indicators') paintDossierTab(); });
+    }).catch(e=>{ if(T!==sesToken) return; State.dossier.indicators_error = e; paintIndicatorCount(null); if(State.dossier.tab==='indicators') paintDossierTab(); });
     api('/claims/' + encodeURIComponent(claimId) + '/timeline').then(d=>{
-      if(T===sesToken && State.dossier.claimId===claimId){ State.dossier.events = d; paintChainTabBadge(d.length); if(State.dossier.tab==='chain') paintDossierTab(); }
-    }).catch(e=>{ State.dossier.events_error = e; });
+      if(T===sesToken && State.dossier.claimId===claimId){ State.dossier.events = d; paintChainTabBadge(d); if(State.dossier.tab==='chain') paintDossierTab(); }
+    }).catch(e=>{ if(T!==sesToken) return; State.dossier.events_error = e; if(State.dossier.tab==='chain') paintDossierTab(); });
     api('/network/' + encodeURIComponent(claimId)).then(d=>{
       if(T===sesToken && State.dossier.claimId===claimId){ State.dossier.network = d; paintNetTabBadge(d); if(State.dossier.tab==='network') paintDossierTab(); }
-    }).catch(e=>{ State.dossier.network_error = e; if(State.dossier.tab==='network') paintDossierTab(); });
+    }).catch(e=>{ if(T!==sesToken) return; State.dossier.network_error = e; if(State.dossier.tab==='network') paintDossierTab(); });
   } catch(e){
     if(T !== sesToken) return;
     $('#dossier-body').innerHTML = e && String(e.message||'').includes('404')
       ? renderEmptyRaw('Claim not found', `${claimId} does not exist in the operational dataset. Check the ID — e.g. CLM-2026-000001.`)
-      : renderError(e, `openDossier('${esc(claimId)}')`);
+      : renderError(e, 'route');
   }
 }
 function paintIndicatorCount(n){
@@ -913,7 +539,7 @@ function renderDossier(d){
     <div class="dossier-head">
       <div class="dh-id" style="min-width:0">
         <div class="dh-eyebrow">Claim Dossier</div>
-        <h1>${esc(c.claim_id)}</h1>
+        <h1 id="d-h">${esc(c.claim_id)}</h1>
         <div class="dh-facts" style="align-items:center;flex-wrap:wrap">
           ${statusBadge(c.claim_status)}
           ${c.siu_referred ? '<span class="badge t-ink">SIU REFERRAL</span>' : ''}
@@ -939,7 +565,7 @@ function renderDossier(d){
                 <span class="wf-val">${v.toFixed(1)} pts</span></div>`;
             }).join('')}
           </div>
-          <p class="hint" style="margin-top:8px">Raw persisted points per pillar (cap-normalized). Stage-level dampening and cluster boosts are applied server-side at scoring time and are not attributed per pillar in this build.</p>
+          <p class="hint" style="margin-top:8px">Bars show raw points against each cap. The final score includes any dampening and cluster adjustments.</p>
         </div>
         <div class="score-big">
           <div class="sc" style="color:${riskColor(c.latest_risk_tier)}" aria-label="Final IEF score ${score}">${Number(score).toFixed(2)} <span class="of">/ 100</span></div>
@@ -973,7 +599,7 @@ function dossierTabMain(d){
   const c = d.claim, clmt = d.claimant, pol = d.policy, inc = d.incident;
   const inv = d.invoices||[], pay = d.payments||[];
   return `
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+    <div class="dossier-columns">
       <div>
         <div class="subhead">Claimant</div>
         <dl>
@@ -1013,7 +639,7 @@ function dossierTabMain(d){
     </div>
 
     <div class="rule"></div>
-    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px" class="ledger">
+    <div class="ledger">
       <div><div class="l-label">Claimed</div><div class="l-val">${fmtCents(c.claimed_amount_cents)}</div></div>
       <div><div class="l-label">Payout cap</div><div class="l-val">${fmtCents(c.payout_cap_cents)}</div></div>
       <div><div class="l-label">Approved</div><div class="l-val">${fmtCents(c.approved_amount_cents)}</div></div>
@@ -1059,7 +685,7 @@ function dossierTabMain(d){
 
 function dossierTabIndicators(){
   const D = State.dossier;
-  if(D.indicators_error) return renderError(D.indicators_error, `reloadIndicators('${esc(D.claimId)}')`, 'GET /claims/{id}/indicators');
+  if(D.indicators_error) return renderError(D.indicators_error, 'route', 'GET /claims/{id}/indicators');
   const inds = D.indicators;
   if(!inds) return renderLoading('Loading persisted fraud indicators.');
   if(!inds.length) return renderEmptyRaw('No fraud indicators fired','The 15 detectors evaluated this claim and emitted zero persisted findings. The score reflects that clean evaluation.');
@@ -1101,7 +727,7 @@ function toggleInd(id){
 
 function dossierTabNetwork(){
   const D = State.dossier;
-  if(D.network_error) return renderError(D.network_error, `reloadNetwork('${esc(D.claimId)}')`, 'GET /network/{claim_id}');
+  if(D.network_error) return renderError(D.network_error, 'route', 'GET /network/{claim_id}');
   if(!D.network) return renderLoading('Extracting the operational ego-network.');
   const net = D.network;
   const hi = net.metrics.is_high_degree_cluster;
@@ -1128,7 +754,7 @@ function dossierTabNetwork(){
 
 function dossierTabChain(){
   const D = State.dossier;
-  if(D.events_error) return renderError(D.events_error, `reloadChain('${esc(D.claimId)}')`, 'GET /claims/{id}/timeline');
+  if(D.events_error) return renderError(D.events_error, 'route', 'GET /claims/{id}/timeline');
   const evts = D.events;
   if(!evts) return renderLoading('Rebuilding the claim-scoped event chain.');
   if(!evts.length) return renderEmptyRaw('No immutable events','No ledger events reference this claim yet.');
@@ -1144,7 +770,7 @@ function dossierTabCase(){
     return `
       <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 10px;text-align:center">
         ${I.shield.replace('<svg','<svg style="width:34px;height:34px;stroke:var(--ghost);fill:none;stroke-width:1.3"')}
-        <div style="font-family:var(--serif);font-size:19px">No SIU case is attached to ${esc(c.claim_id)}</div>
+        <div style="font-family:var(--sans);font-size:19px">No SIU case is attached to ${esc(c.claim_id)}</div>
         <p style="max-width:52ch;color:var(--ink-3);font-size:12.5px">Opening a case files an investigation record with a priority, estimated exposure and summary notes. It produces an atomic INVESTIGATION_OPENED event and enters the SIU case register.</p>
         <button class="btn btn-terra" onclick="openCaseModal('${esc(c.claim_id)}')">${I.plus}Open investigation case</button>
       </div>`;
@@ -1180,7 +806,7 @@ function dossierTabCase(){
     <!-- Interactive Status Transition & Notes Controls -->
     ${isClosed ? `
       <div class="banner banner-neutral" style="margin-top:18px">
-        <span class="boa">Case Sealed & Immutable</span>
+        <span class="boa">Case closed</span>
         <span>This investigation is in terminal state <b>${esc(i.investigation_status)}</b>. Database trigger <code>trg_investigations_fsm_upd</code> strictly forbids further mutations to preserve evidentiary integrity.</span>
       </div>
     ` : `
@@ -1188,22 +814,22 @@ function dossierTabCase(){
         <!-- Status Transition Box -->
         <div class="card" style="border-color:var(--line-strong);background:var(--surface)">
           <div class="card-h" style="background:var(--surface-2)">
-            <h3 style="font-family:var(--serif);font-size:14px">Lifecycle Status Transition</h3>
-            <span class="tiny mono faint">FSM Rule Guard</span>
+            <h3 style="font-family:var(--sans);font-size:14px">Change case status</h3>
+            <span class="tiny mono faint">Allowed transitions</span>
           </div>
           <div class="card-b" style="padding:14px;display:flex;flex-direction:column;gap:10px">
             <div>
-              <label class="l-label" style="display:block;margin-bottom:4px">Target State</label>
+              <label for="inv-new-status-${esc(i.investigation_id)}" class="l-label" style="display:block;margin-bottom:4px">New status</label>
               <select id="inv-new-status-${esc(i.investigation_id)}" class="field-input" style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:7px 10px;border-radius:4px;font-family:var(--mono);font-size:11.5px">
-                ${allowedNext.map(s => `<option value="${s}">${s}</option>`).join('')}
+                ${allowedNext.map(s => `<option value="${s}">${titleCase(s)}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="l-label" style="display:block;margin-bottom:4px">Transition Note / Finding</label>
+              <label for="inv-trans-notes-${esc(i.investigation_id)}" class="l-label" style="display:block;margin-bottom:4px">Reason for the change</label>
               <input type="text" id="inv-trans-notes-${esc(i.investigation_id)}" placeholder="Rationale for status change..." class="field-input" style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:7px 10px;border-radius:4px;font-size:12px">
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:4px">
-              <button id="inv-trans-btn-${esc(i.investigation_id)}" class="btn btn-terra btn-sm" onclick="submitStatusTransition('${esc(i.investigation_id)}', '${esc(c.claim_id)}')">Transition status</button>
+              <button id="inv-trans-btn-${esc(i.investigation_id)}" class="btn btn-terra btn-sm" onclick="submitStatusTransition('${esc(i.investigation_id)}', '${esc(c.claim_id)}')">Update status</button>
             </div>
           </div>
         </div>
@@ -1211,13 +837,13 @@ function dossierTabCase(){
         <!-- Evidence Notes Box -->
         <div class="card" style="border-color:var(--line-strong);background:var(--surface)">
           <div class="card-h" style="background:var(--surface-2)">
-            <h3 style="font-family:var(--serif);font-size:14px">Append Evidence Note</h3>
-            <span class="tiny mono faint">Persisted Log</span>
+            <h3 style="font-family:var(--sans);font-size:14px">Add an evidence note</h3>
+            <span class="tiny mono faint">Case log</span>
           </div>
           <div class="card-b" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-            <textarea id="inv-note-input-${esc(i.investigation_id)}" rows="3" placeholder="Enter witness statement, surveillance observation, or records finding..." style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:8px 10px;border-radius:4px;font-size:12px;font-family:var(--sans);resize:vertical"></textarea>
+            <textarea aria-label="Evidence note" id="inv-note-input-${esc(i.investigation_id)}" rows="3" placeholder="Record what you found and where you found it." style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:8px 10px;border-radius:4px;font-size:12px;font-family:var(--sans);resize:vertical"></textarea>
             <div style="display:flex;justify-content:flex-end">
-              <button id="inv-note-btn-${esc(i.investigation_id)}" class="btn btn-ghost btn-sm" onclick="submitCaseNote('${esc(i.investigation_id)}', '${esc(c.claim_id)}')">${I.plus}Append note</button>
+              <button id="inv-note-btn-${esc(i.investigation_id)}" class="btn btn-ghost btn-sm" onclick="submitCaseNote('${esc(i.investigation_id)}', '${esc(c.claim_id)}')">${I.plus}Save note</button>
             </div>
           </div>
         </div>
@@ -1242,9 +868,9 @@ async function openNetwork(claimId){
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><span>Network intelligence</span></div>
     <div class="page-head">
       <div>
-        <div class="eyebrow">Network Intelligence</div>
-        <h1 id="n-h">Follow the relationships, not just the claim</h1>
-        <p class="lede">An interactive ego-network extracted from the operational relationship graph. Nodes are colored and shaped by entity type; SHARED_* edges carry collusive signal; select any node or edge (from the edge register) to inspect its live attributes. Pan by dragging, zoom with the wheel or toolbar.</p>
+        <div class="eyebrow">Claim explorer</div>
+        <h1 id="n-h">Relationship network</h1>
+        <p class="lede">Select a node or an edge to inspect it. Drag to pan, or use the zoom controls.</p>
       </div>
     </div>
     <div class="net-grid">
@@ -1280,8 +906,8 @@ async function openNetwork(claimId){
     <div class="legend" style="margin-top:6px">
       ${[['CLAIM','var(--terra)','circle'],['CLAIMANT','var(--plum)','circle'],['PROVIDER','var(--sage)','rect'],['INCIDENT','var(--amber)','tri'],['POLICY','var(--ink-2)','dia']].map(([t,c,sh])=>
         `<span class="lg"><svg viewBox="0 0 14 14">${sh==='circle'?`<circle cx="7" cy="7" r="5" fill="${c}"/>`:sh==='rect'?`<rect x="2.5" y="2.5" width="9" height="9" fill="${c}"/>`:sh==='tri'?`<path d="M7 2l5 10H2z" fill="${c}"/>`:`<rect x="4" y="4" width="6" height="6" fill="${c}" transform="rotate(45 7 7)"/>`}</svg>${t}</span>`).join('')}
-      <span class="lg" style="margin-left:8px"><svg viewBox="0 0 24 8"><line x1="2" y1="4" x2="22" y2="4" stroke="var(--terra)" stroke-width="2.4"/></svg>SHARED_* edge (collusive signal)</span>
-      <span class="lg"><svg viewBox="0 0 24 8"><line x1="2" y1="4" x2="22" y2="4" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="4 3"/></svg>structural / business edge</span>
+      <span class="lg" style="margin-left:8px"><svg viewBox="0 0 24 8"><line x1="2" y1="4" x2="22" y2="4" stroke="var(--terra)" stroke-width="2.4"/></svg>Shared attribute</span>
+      <span class="lg"><svg viewBox="0 0 24 8"><line x1="2" y1="4" x2="22" y2="4" stroke="var(--line-strong)" stroke-width="2" stroke-dasharray="4 3"/></svg>Business relationship</span>
     </div>`;
 
   const searchEl = $('#net-search');
@@ -1300,13 +926,14 @@ async function openNetwork(claimId){
         <span class="num" style="font-size:11.5px;font-weight:600;color:${riskColor(it.latest_risk_tier)}">${Number(it.latest_ief_score).toFixed(1)}</span>
       </button>`).join('');
     markQuickSel();
+    if(!claimId && d.items.length && !searchEl.value) fetchNet(d.items[0].claim_id);
   }).catch(e=>{ if(T===sesToken) $('#net-quick').innerHTML = renderError(e, 'openNetwork'); });
 
   if(claimId) fetchNet(claimId);
   else {
     const stage = $('#net-stage');
-    stage && stage.querySelectorAll('svg').forEach(x=>x.remove());
-    stage && stage.insertAdjacentHTML('beforeend', `<div class="state" style="height:100%">${I.nodes}
+    stage && stage.querySelectorAll('#net-svg').forEach(x=>x.remove());
+    stage && stage.insertAdjacentHTML('beforeend', `<div class="state" style="height:100%">${I.nodesI}
       <div class="st-title">Choose a focus claim</div><div class="st-sub">Search a claim ID on the left, or pick one from the highest-risk queue to render its entity network.</div></div>`);
     $('#net-metrics') && ($('#net-metrics').innerHTML = '');
     $('#net-edges').innerHTML = renderEmptyRaw('No graph loaded','Select a claim to list its relationship edges.');
@@ -1316,30 +943,33 @@ function markQuickSel(){
   $$('.nq-item').forEach(b=>b.classList.toggle('sel', b.dataset.id === State.network.claimId));
 }
 
+let graphRequest = 0;
 let NET_GRAPH = null, NET_SELECTED = null, NET_ISOLATE_EDGE = null, netSearchTimer = null;
 async function fetchNet(claimId){
+  const request = ++graphRequest;
   const T = sesToken;
   if(!claimId) return;
   const stage = $('#net-stage');
   if(stage){
-    stage.querySelectorAll('svg, .state').forEach(x=>x.remove());
+    stage.querySelectorAll('#net-svg, .state').forEach(x=>x.remove());
     stage.insertAdjacentHTML('beforeend', renderLoading('Extracting ego-network for ' + claimId + '.'));
   }
   try {
     const net = await api('/network/' + encodeURIComponent(claimId));
-    if(T !== sesToken) return;
+    if(T !== sesToken || request !== graphRequest) return;
     NET_GRAPH = null; NET_SELECTED = null; NET_ISOLATE_EDGE = null;
     State.network.claimId = claimId;
     history.replaceState(null, '', '#/network/' + encodeURIComponent(claimId));
     buildNetStage(net);
   } catch(e){
-    if(T !== sesToken) return;
+    if(T !== sesToken || request !== graphRequest) return;
+    $('#net-open').style.display='none';
     const st = $('#net-stage');
     if(st){
-      st.querySelectorAll('svg, .state').forEach(x=>x.remove());
+      st.querySelectorAll('#net-svg, .state').forEach(x=>x.remove());
       st.insertAdjacentHTML('beforeend', String(e && e.message).includes('404')
         ? renderEmptyRaw('Unknown claim', `${esc(claimId)} is not in the operational dataset.`)
-        : renderError(e, `fetchNet('${esc(claimId)}')`));
+        : renderError(e, 'route'));
     }
     $('#net-edges') && ($('#net-edges').innerHTML = '');
     $('#net-metrics') && ($('#net-metrics').innerHTML = '');
@@ -1347,42 +977,33 @@ async function fetchNet(claimId){
   }
 }
 
-/* --- deterministic radial layout; claim at center, claimant ring
-       BFS-ordered by adjacency, providers on the outer ring --- */
+/* Keep the primary claimant and claim inside the ring of related entities.
+   Outer labels use short IDs. The inspector and title retain the full name. */
 function netLayout(net, W=900, H=620){
-  const cx = W/2, cy = H/2;
-  const nodes = net.nodes, edges = net.edges;
+  const cx=W/2, cy=H/2;
+  const main = net.edges.find(e=>e.type==='FILED_BY')?.target;
   const coord = {};
-  const claim = nodes.find(n=>n.type==='CLAIM');
-  if(claim) coord[claim.id] = {x:cx, y:cy};
-  const others = nodes.filter(n=>['POLICY','INCIDENT'].includes(n.type));
-  others.forEach((n,i)=>{ const a = -Math.PI/2 + (i+0.5)*(Math.PI/$$len(others)); coord[n.id] = {x:cx+130*Math.cos(a), y:cy+120*Math.sin(a)}; });
-  const claimants = nodes.filter(n=>n.type==='CLAIMANT');
-  const providers = nodes.filter(n=>n.type==='PROVIDER');
-  const nb = {};
-  edges.forEach(e=>{ (nb[e.source] ||= []).push(e.target); (nb[e.target] ||= []).push(e.source); });
-  const primaryId = claim ? (nb[claim.id]||[]).find(k=>String(k).startsWith('CLAIMANT:')) : null;
-  let ordered = claimants.slice();
-  if(primaryId){
-    const seen = new Set([primaryId]); const q = [primaryId]; const bfs = [];
-    while(q.length){
-      const cur = q.shift(); bfs.push(cur);
-      for(const m of (nb[cur]||[])){ if(String(m).startsWith('CLAIMANT:') && !seen.has(m)){ seen.add(m); q.push(m); } }
-    }
-    ordered = bfs.map(id=>claimants.find(c=>c.id===id)).filter(Boolean)
-      .concat(claimants.filter(c=>!bfs.includes(c.id)));
+  const outer = [];
+  for(const n of net.nodes){
+    if(n.type==='CLAIM') coord[n.id]={x:cx, y:cy+H*.1, label:n.label};
+    else if(n.id===main) coord[n.id]={x:cx, y:cy-H*.145, label:n.label, hub:true};
+    else if(n.type==='POLICY') coord[n.id]={x:cx-W*.17, y:cy+H*.15, label:'Policy'};
+    else if(n.type==='INCIDENT') coord[n.id]={x:cx+W*.17, y:cy+H*.15, label:'Incident'};
+    else outer.push(n);
   }
-  const R1 = Math.min(230, H*0.36), R2 = Math.min(300, H*0.46);
-  const nCl = Math.max(1, ordered.length);
-  ordered.forEach((n,i)=>{ const a = (i/nCl)*2*Math.PI - Math.PI/2; coord[n.id] = {x:cx+R1*Math.cos(a), y:cy+R1*Math.sin(a)}; });
-  const nPr = Math.max(1, providers.length);
-  providers.forEach((n,i)=>{ const a = (i/nPr)*2*Math.PI - Math.PI/2 + 0.35; coord[n.id] = {x:cx+R2*Math.cos(a), y:cy+R2*Math.sin(a)}; });
-  return {W, H, coord};
+  outer.sort((a,b)=>a.id.localeCompare(b.id));
+  const providers = outer.filter(n=>n.type==='PROVIDER').length;
+  outer.forEach((n,i)=>{
+    const angle = (i-outer.length+(providers+1)/2)*2*Math.PI/outer.length + Math.PI/2;
+    const label = n.id.split(':').pop().replace('-00','-');
+    coord[n.id]={x:cx+W*.38*Math.cos(angle), y:cy+H*.39*Math.sin(angle),
+      label, dense:outer.length>25, above:Math.sin(angle)<-.35};
+  });
+  return {W,H,coord};
 }
-function $$len(arr){ return arr.length || 1; }
 
 function shapeSVG(type, r, color, selected){
-  const stroke = selected ? '#242820' : 'rgba(36,40,32,.34)';
+  const stroke = selected ? 'var(--ink)' : 'var(--paper)';
   const sw = selected ? 2.6 : 1.6;
   switch(type){
     case 'CLAIM': return `<circle class="nshape" r="${r}" fill="var(--terra-wash)" stroke="${color}" stroke-width="${sw}"/><circle r="${r-6}" fill="${color}" stroke="none" opacity=".85"/>`;
@@ -1399,7 +1020,10 @@ const EDGE_SIGNIFICANT = t => String(t||'').startsWith('SHARED_') || String(t||'
 function buildSvgGraph(net, svg, layout, interactive){
   const {W, H, coord} = layout;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = '';
+  svg.innerHTML = `<g stroke="var(--line-strong)" fill="none" opacity=".7">
+    <ellipse cx="${W/2}" cy="${H/2}" rx="${W*.38}" ry="${H*.39}" stroke-dasharray="2 6"/>
+    <ellipse cx="${W/2}" cy="${H/2}" rx="${W*.29}" ry="${H*.29}" stroke-dasharray="6 9"/>
+  </g>`;
   const gEdges = document.createElementNS('http://www.w3.org/2000/svg','g');
   const gNodes = document.createElementNS('http://www.w3.org/2000/svg','g');
   svg.appendChild(gEdges); svg.appendChild(gNodes);
@@ -1410,12 +1034,12 @@ function buildSvgGraph(net, svg, layout, interactive){
     const sig = EDGE_SIGNIFICANT(e.type);
     const mx = (s.x+t.x)/2, my = (s.y+t.y)/2;
     const dx = t.x-s.x, dy = t.y-s.y, len = Math.sqrt(dx*dx+dy*dy)||1;
-    const off = sig ? 26 : 12;
+    const off = sig ? 25 : 14;
     const ox = -dy/len*off, oy = dx/len*off;
     const path = document.createElementNS('http://www.w3.org/2000/svg','path');
     path.setAttribute('d', `M ${s.x} ${s.y} Q ${mx+ox} ${my+oy} ${t.x} ${t.y}`);
     path.setAttribute('fill','none');
-    path.setAttribute('stroke', sig ? 'var(--terra)' : 'var(--line-strong)');
+    path.setAttribute('stroke', sig ? 'var(--terra)' : '#8294ac');
     path.dataset.baseWidth = sig ? Math.max(1.4, e.weight*2.6) : Math.max(1, e.weight*1.6);
     path.setAttribute('stroke-width', path.dataset.baseWidth);
     path.setAttribute('stroke-dasharray', sig ? '' : '5 4');
@@ -1431,12 +1055,14 @@ function buildSvgGraph(net, svg, layout, interactive){
   net.nodes.forEach(n=>{
     const P = coord[n.id]; if(!P) return;
     const g = document.createElementNS('http://www.w3.org/2000/svg','g');
-    g.setAttribute('class','node');
+    g.setAttribute('class',P.dense?'node dense':'node');
     g.dataset.id = n.id; g.dataset.type = n.type;
-    const r = n.type==='CLAIM' ? 17 : n.type==='PROVIDER' ? 10 : n.type==='POLICY' ? 8.5 : 9.5;
+    const r = n.type==='CLAIM' ? 22 : P.hub ? 17 : P.dense ? 7 : 11;
     g.setAttribute('transform', `translate(${P.x} ${P.y})`);
-    g.innerHTML = shapeSVG(n.type, r, NODE_COLOR[n.type]||'var(--grey)') +
-      `<text y="${r+11}" text-anchor="middle">${esc(String(n.label).length>20 ? String(n.label).slice(0,19)+'…' : n.label)}</text>`;
+    const color = NODE_COLOR[n.type]||'var(--grey)';
+    g.innerHTML = `<title>${esc(n.label)}</title><circle r="${r+7}" fill="${color}" opacity=".12"/>` +
+      shapeSVG(n.type, r, color) +
+      `<text y="${P.above ? -r-10 : r+19}" text-anchor="middle">${esc(P.label)}</text>`;
     if(interactive){
       g.tabIndex = 0;
       g.setAttribute('role','button');
@@ -1460,19 +1086,19 @@ function buildSvgGraph(net, svg, layout, interactive){
     Object.entries(nodeEls).forEach(([id, g])=>{
       g.classList.toggle('sel', id===NET_SELECTED);
       g.classList.toggle('hl', !!NET_SELECTED && adjSet.has(id));
-      g.classList.toggle('dim', !!NET_ISOLATE_EDGE && !adjSet.has(id) && id!==NET_SELECTED);
+      g.classList.toggle('dim', !!NET_ISOLATE_EDGE && ![edgeEls[NET_ISOLATE_EDGE].e.source,edgeEls[NET_ISOLATE_EDGE].e.target].includes(id));
     });
     Object.values(edgeEls).forEach(({path, e})=>{
       const touched = !!NET_SELECTED && (e.source===NET_SELECTED || e.target===NET_SELECTED);
       let op = 1;
       if(NET_ISOLATE_EDGE) op = e.id===NET_ISOLATE_EDGE ? 1 : 0.08;
-      else if(NET_SELECTED) op = touched ? 1 : 0.22;
+      else if(NET_SELECTED) op = touched ? 1 : 0.26;
       path.style.opacity = op;
       if(touched || e.id===NET_ISOLATE_EDGE){
         path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra-deep)' : 'var(--ink-2)');
         path.setAttribute('stroke-width', +path.dataset.baseWidth + 0.8);
       } else {
-        path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra)' : 'var(--line-strong)');
+        path.setAttribute('stroke', EDGE_SIGNIFICANT(e.type) ? 'var(--terra)' : '#8294ac');
         path.setAttribute('stroke-width', path.dataset.baseWidth);
       }
     });
@@ -1482,7 +1108,7 @@ function buildSvgGraph(net, svg, layout, interactive){
 
 function buildNetStage(net){
   const stage = $('#net-stage'); if(!stage) return;
-  stage.querySelectorAll('svg, .state').forEach(x=>x.remove());
+  stage.querySelectorAll('#net-svg, .state').forEach(x=>x.remove());
   stage.insertAdjacentHTML('beforeend', `<svg id="net-svg" role="application" aria-label="Relationship network for ${esc(net.claim_id)}"></svg>`);
   const svg = $('#net-svg');
   const g = buildSvgGraph(net, svg, netLayout(net), true);
@@ -1493,6 +1119,9 @@ function buildNetStage(net){
   renderEdgeRegister(net);
   const centerId = Object.keys(g.nodeEls).find(id=>id.startsWith('CLAIM:')) || Object.keys(g.nodeEls)[0];
   selectNode(centerId);
+  // The initial inspector shows the claim, with all connections visible.
+  NET_SELECTED = null;
+  g.paintSelection();
   markQuickSel();
 }
 
@@ -1500,6 +1129,7 @@ function selectEdge(id){
   if(!NET_GRAPH) return;
   const e = NET_GRAPH.net.edges.find(x=>x.id===id);
   if(!e) return;
+  NET_SELECTED = null;
   NET_ISOLATE_EDGE = id;
   NET_GRAPH.paintSelection();
   const p = e.properties||{};
@@ -1538,8 +1168,8 @@ function selectNode(id){
       </div>
     </div>
     ${n.score!=null?`<div style="margin:8px 0"><span class="mono" style="font-weight:600;font-size:15px;color:${riskColor(n.risk_tier)}">${Number(n.score).toFixed(2)}</span> <span class="tiny faint">IEF score · ${esc(n.risk_tier||'')} tier</span></div>`:''}
-    <dl>${rows || '<p class="hint">No additional attributes are exposed by the API for this node type.</p>'}</dl>
-    ${n.type==='CLAIM'?'<p class="hint" style="margin-top:8px">Center node — the claim this ego-network was extracted around.</p>':''}`;
+    <dl>${rows}</dl>
+    ${n.type==='CLAIM'?'<p class="hint" style="margin-top:8px">Select a connected entity to review its details.</p>':''}`;
 }
 function renderEdgeRegister(net){
   const host = $('#net-edges'); if(!host) return;
@@ -1622,9 +1252,9 @@ async function renderChainView(claimId){
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><span>Event audit timeline</span></div>
     <div class="page-head">
       <div>
-        <div class="eyebrow">Cryptographic Event Audit Timeline</div>
-        <h1 id="m-h">Every transition, hashed and sequenced</h1>
-        <p class="lede">The immutable event ledger. Each event carries a SHA-256 hash chained to its predecessor (prev_event_hash); the dashboard exposes the dataset tip event hash. Scope the view to one claim to follow its forensic chronology.</p>
+        <div class="eyebrow">Audit timeline</div>
+        <h1 id="m-h">Event chain</h1>
+        <p class="lede">Choose a claim to inspect its events in sequence and compare their SHA-256 links.</p>
       </div>
       <div class="head-meta" id="chain-head-meta"></div>
     </div>
@@ -1638,11 +1268,11 @@ async function renderChainView(claimId){
         <div class="field" id="chain-type-field" style="display:none"><label for="chain-type">Event type within scope</label><select class="select" id="chain-type"></select></div>
         <div class="field"><label>&nbsp;</label><button class="btn btn-ghost" id="chain-go" ${claimId?'':'disabled'}>Load timeline</button></div>
       </div>
-      <p class="hint" style="padding:8px 16px;border-top:1px solid var(--panel-line)">The API exposes the chain per claim (GET /claims/{id}/timeline). A global, cross-claim event feed is not part of the current API surface, so the dataset-wide view is limited to the ledger summary above.</p>
+      <p class="hint" style="padding:8px 16px;border-top:1px solid var(--panel-line)">The summary covers the portfolio. The timeline shows events for one claim.</p>
     </div>
     <div id="chain-body">${claimId ? renderLoading('Replaying the event chain for ' + claimId + '.') : ''}</div>
     <div class="card" style="margin-top:14px">
-      <div class="card-h"><h2>Recent high-activity claims</h2><span class="hint">top 12 by IEF score — pick one to inspect its chain</span></div>
+      <div class="card-h"><h2>Highest-risk claims</h2><span class="hint">top 12 by IEF score — pick one to inspect its chain</span></div>
       <div id="chain-quick">${renderLoading('Querying triage ranks.')}</div>
     </div>`;
 
@@ -1653,7 +1283,7 @@ async function renderChainView(claimId){
     $('#chain-stats-slot').innerHTML = `
       <div class="chain-stats" role="list" aria-label="Ledger summary">
         <div role="listitem"><div class="cs-label">Chain tip hash</div><div class="cs-val" style="font-size:12px">${esc(tip.slice(0,18))}… <button class="copy-btn" onclick="copyText('${esc(tip)}','Chain tip hash')" aria-label="Copy full chain tip hash">${I.copy}copy</button></div></div>
-        <div role="listitem"><div class="cs-label">Immutable events</div><div class="cs-val">${fmtNum(dash.entities?.immutable_events||19675)}</div></div>
+        <div role="listitem"><div class="cs-label">Immutable events</div><div class="cs-val">${fmtNum(dash.entities?.immutable_events)}</div></div>
         <div role="listitem"><div class="cs-label">Dataset baseline</div><div class="cs-val" style="font-size:12px">${esc(dash.dataset_baseline)}</div></div>
         <div role="listitem" id="chain-verify-slot"><div class="cs-label">Linkage (scoped)</div><div class="cs-val muted">—</div></div>
       </div>`;
@@ -1672,7 +1302,7 @@ async function renderChainView(claimId){
       </button>`).join('');
   }).catch(e=>{ if(T===sesToken) $('#chain-quick').innerHTML = renderError(e, 'renderChainView'); });
   if(claimId) openChain(claimId);
-  else $('#chain-body').innerHTML = renderEmptyRaw('No claim scoped', 'Type a claim ID above, or pick a claim from the recent high-activity list below.');
+  else $('#chain-body').innerHTML = renderEmptyRaw('No claim scoped', 'Type a claim ID above, or pick a claim from the ranked list below.');
 }
 
 async function openChain(claimId){
@@ -1697,7 +1327,7 @@ async function openChain(claimId){
     if(T !== sesToken) return;
     body.innerHTML = String(e && e.message).includes('404')
       ? renderEmptyRaw('Claim not found', `${esc(claimId)} is not in the operational dataset.`)
-      : renderError(e, `openChain('${esc(claimId)}')`);
+      : renderError(e, 'route');
   }
 }
 function markChainSel(){
@@ -1720,23 +1350,23 @@ function paintChainEvents(){
   const extCount = ordered.length - okCount;
   const vslot = $('#chain-verify-slot');
   if(vslot){
-    vslot.innerHTML = `<div class="cs-label">Linkage (scoped)</div><div class="cs-val chain-ok">${okCount}/${ordered.length} CONTIGUOUS<div class="tiny" style="font-weight:400;color:var(--ink-3);margin-top:2px">${extCount} prev-hash${extCount===1?'':'es'} reference the global ledger outside this claim scope (expected — claims interleave; no break detected)</div></div>`;
+    vslot.innerHTML = `<div class="cs-label">Linkage (scoped)</div><div class="cs-val chain-ok">${okCount}/${ordered.length} CONTIGUOUS<div class="tiny" style="font-weight:400;color:var(--ink-3);margin-top:2px">${extCount} prev-hash${extCount===1?'':'es'} cannot be verified from adjacent events in this view</div></div>`;
   }
   $('#chain-head-meta') && ($('#chain-head-meta').innerHTML = `<span class="chip">SCOPED EVENTS <b>${fmtNum(evts.length)}</b></span>`);
   body.innerHTML = `
     <p class="hint" style="margin-bottom:10px">Showing ${filtered.length===evts.length?'all '+fmtNum(evts.length):fmtNum(filtered.length)+' of '+fmtNum(evts.length)} events · sorted by sequence number.${typeSel && typeSel.value!=='ALL'?' Event-type filter applies within this claim scope.':''}</p>
-    ${chainMarkup(filtered, null, null)}
+    ${chainMarkup(filtered, null, null, contiguous)}
     <div class="payoff-note" style="margin-top:12px">
       <b>Verification scope.</b> This view re-checks each event's <code>prev_event_hash</code> against the preceding event's <code>event_hash</code> — linkage integrity. Full SHA-256 recomputation of each event's canonical payload runs server-side in the verification suite, not in the browser, to avoid false mismatches from payload canonicalization differences.
     </div>`;
 }
-function chainMarkup(events, subtitle, openFullFn){
+function chainMarkup(events, subtitle, openFullFn, links){
   // per-event linkage semantics (matches paintChainEvents): claims interleave in
   // the global ledger, so a prev-hash pointing outside this claim's scope is
   // expected — "GLOBAL LINK" — while a hash matching the preceding scoped event
   // is a contiguous, verified link.
   const ordered = events.slice().sort((a,b)=>a.sequence_no-b.sequence_no);
-  const contiguous = new Map(ordered.map((e,i)=>[e.event_id, i>0 && e.prev_event_hash === ordered[i-1].event_hash]));
+  const contiguous = links || new Map(ordered.map((e,i)=>[e.event_id, i>0 && e.prev_event_hash === ordered[i-1].event_hash]));
   return `
     ${subtitle?`<p class="hint" style="margin-bottom:10px">${esc(subtitle)}${openFullFn?` <button class="btn btn-ghost btn-sm" style="margin-left:8px" onclick="${openFullFn}">Open in event timeline ${I.arrowR}</button>`:''}</p>`:''}
     ${ordered.map(e=>{
@@ -1745,7 +1375,7 @@ function chainMarkup(events, subtitle, openFullFn){
       const isContig = contiguous.get(e.event_id);
       const linkBadge = isContig
         ? `<span class="mono tiny" style="color:var(--sage)" title="prev_event_hash matches the preceding event in this claim scope">LINK ✓</span>`
-        : `<span class="mono tiny" style="color:var(--plum)" title="prev_event_hash references the global ledger outside this claim scope (expected — claims interleave)">GLOBAL LINK</span>`;
+        : `<span class="mono tiny" style="color:var(--plum)" title="The preceding global event may belong to another claim">GLOBAL LINK</span>`;
       return `<div class="evt" id="evt-${idSafe}">
       <button class="evt-h" aria-expanded="false" onclick="toggleEvt('${idSafe}')">
         <span class="evt-seq">SEQ ${String(e.sequence_no).padStart(4,'0')}</span>
@@ -1770,7 +1400,7 @@ function chainMarkup(events, subtitle, openFullFn){
     }).join('')}`;
 }
 function toggleEvt(id){
-  const row = $('#evt-' + CSS.escape(id));
+  const row = $('.view.on #evt-' + CSS.escape(id));
   if(!row) return;
   row.classList.toggle('open');
   row.querySelector('.evt-h').setAttribute('aria-expanded', String(row.classList.contains('open')));
@@ -1791,9 +1421,9 @@ async function renderCasesView(investigationId){
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><span>SIU cases</span></div>
     <div class="page-head">
       <div>
-        <div class="eyebrow">SIU Case Management</div>
-        <h1 id="siu-h">From indicator to case file</h1>
-        <p class="lede">Working files for the Special Investigation Unit. Open a case from any claim dossier, or initiate one directly — the API validates the claim, priority vocabulary and notes before persisting.</p>
+        <div class="eyebrow">Special Investigation Unit</div>
+        <h1 id="siu-h">SIU cases</h1>
+        <p class="lede">Select a case to review its status, evidence and assigned investigator.</p>
       </div>
       <div class="head-meta">
         <button class="btn btn-ghost" onclick="renderCasesView()">Refresh</button>
@@ -1804,15 +1434,15 @@ async function renderCasesView(investigationId){
       <div class="card">
         <div class="toolbar">
           <div class="field"><label for="case-status">Status</label>
-            <select class="select" id="case-status"><option value="ALL">All statuses</option>${CASE_STATUSES.map(s=>`<option ${c.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+            <select class="select" id="case-status"><option value="ALL">All statuses</option>${CASE_STATUSES.map(s=>`<option value="${s}" ${c.status===s?'selected':''}>${titleCase(s)}</option>`).join('')}</select></div>
           <div class="field"><label for="case-priority">Priority</label>
-            <select class="select" id="case-priority"><option value="ALL">All priorities</option>${CASE_PRIORITIES.map(p=>`<option ${c.priority===p?'selected':''}>${p}</option>`).join('')}</select></div>
+            <select class="select" id="case-priority"><option value="ALL">All priorities</option>${CASE_PRIORITIES.map(p=>`<option value="${p}" ${c.priority===p?'selected':''}>${titleCase(p)}</option>`).join('')}</select></div>
           <div class="field"><label for="case-size">Rows</label>
             <select class="select" id="case-size">${[10,20,50].map(n=>`<option ${c.size===n?'selected':''}>${n}</option>`).join('')}</select></div>
           <span class="hint" id="case-count" style="margin-left:auto;align-self:center"></span>
         </div>
         <div id="cases-table">${renderLoading('Loading case files.')}</div>
-        <p class="hint" style="padding:10px 16px;border-top:1px solid var(--panel-line)">Lifecycle status transitions are enforced by a database FSM trigger; open a case file (or a claim dossier's SIU tab) to transition status or append evidence notes. Terminal states are sealed against mutation.</p>
+        <p class="hint" style="padding:10px 16px;border-top:1px solid var(--panel-line)">Open a case to add notes or change its status. Closed cases are read-only.</p>
       </div>
       <aside class="card case-detail" id="case-pane" aria-label="Case detail">
         <div class="card-h"><h2>Case detail</h2></div>
@@ -1853,18 +1483,16 @@ function paintCasesTable(){
     return;
   }
   host.innerHTML = `<div class="tbl-wrap"><table class="tbl">
-    <thead><tr><th>Case</th><th>Primary claim</th><th>Claimant</th><th>Status</th><th>Priority</th><th>Investigator</th><th class="numcell">Est. exposure</th><th class="numcell">Score</th><th class="nowrap">Updated</th></tr></thead>
+    <thead><tr><th>Case / claim</th><th>Claimant / investigator</th><th>Status</th><th>Priority</th><th class="numcell">Est. exposure</th><th class="numcell">Score</th><th class="nowrap">Updated</th></tr></thead>
     <tbody>${c.items.map(i=>`
       <tr class="rowbtn ${c.selected===i.investigation_id?'sel':''}" tabindex="0" role="link"
           aria-label="Inspect case ${esc(i.investigation_id)}" data-id="${esc(i.investigation_id)}"
           onclick="showCaseDetail('${esc(i.investigation_id)}')"
           onkeydown="if(event.key==='Enter')showCaseDetail('${esc(i.investigation_id)}')">
-        <td class="mono" style="font-weight:600">${esc(i.investigation_id)}</td>
-        <td class="mono"><button class="linklike" style="text-decoration:underline;text-underline-offset:2px" onclick="event.stopPropagation();nav('claims/'+encodeURIComponent('${esc(i.primary_claim_id)}'))">${esc(i.primary_claim_id)}</button></td>
-        <td class="tiny">${esc(i.claimant_name||'—')}</td>
+        <td class="mono" style="font-weight:600">${esc(i.investigation_id)}<button class="linklike" style="text-decoration:underline;text-underline-offset:2px" onclick="event.stopPropagation();nav('claims/'+encodeURIComponent('${esc(i.primary_claim_id)}'))">${esc(i.primary_claim_id)}</button></td>
+        <td>${esc(i.claimant_name||'—')}<small class="muted">${esc(i.assigned_investigator_id)}</small></td>
         <td>${statusBadge(i.investigation_status)}</td>
         <td>${statusBadge(i.priority)}</td>
-        <td class="mono tiny">${esc(i.assigned_investigator_id)}</td>
         <td class="numcell">${fmtMoney(i.estimated_exposure_dollars)}</td>
         <td class="numcell" style="color:${riskColor(i.claim_risk_tier)}">${i.claim_score!=null?Number(i.claim_score).toFixed(2):'—'}</td>
         <td class="tiny muted nowrap">${fmtDate(i.updated_at_utc)}</td>
@@ -1882,6 +1510,7 @@ function nextCasePage(){ State.cases.page += 1; loadCases(); }
 function prevCasePage(){ State.cases.page = Math.max(0, State.cases.page - 1); loadCases(); }
 
 async function showCaseDetail(id){
+  if(window.matchMedia('(max-width:1060px)').matches){ nav('/cases/'+encodeURIComponent(id)); return; }
   const T = sesToken;
   State.cases.selected = id;
   $$('#cases-table tr.rowbtn').forEach(tr=>tr.classList.toggle('sel', tr.dataset.id === id));
@@ -1890,7 +1519,7 @@ async function showCaseDetail(id){
   body.innerHTML = renderLoading('Opening case file ' + id + '.');
   try {
     const data = await api('/investigations/' + encodeURIComponent(id));
-    if(T !== sesToken) return;
+    if(T !== sesToken || State.cases.selected!==id) return;
     const i = data.investigation || data; // detail payload wraps {investigation, claim}
     const claim = data.claim || {};
     body.innerHTML = `
@@ -1936,9 +1565,9 @@ const FSM_ALLOWED = {
 };
 
 async function submitStatusTransition(invId, claimId){
-  const select = $(`#inv-new-status-${invId}`);
-  const notesInput = $(`#inv-trans-notes-${invId}`);
-  const btn = $(`#inv-trans-btn-${invId}`);
+  const select = $(`.view.on #inv-new-status-${invId}`);
+  const notesInput = $(`.view.on #inv-trans-notes-${invId}`);
+  const btn = $(`.view.on #inv-trans-btn-${invId}`);
   if(!select) return;
 
   const newStatus = select.value;
@@ -1976,13 +1605,13 @@ async function submitStatusTransition(invId, claimId){
   } catch(err){
     toast('Transition rejected: ' + (err instanceof ApiError ? err.message : err), 'err');
   } finally {
-    if(btn){ btn.disabled = false; btn.textContent = 'Transition status'; }
+    if(btn){ btn.disabled = false; btn.textContent = 'Update status'; }
   }
 }
 
 async function submitCaseNote(invId, claimId){
-  const noteInput = $(`#inv-note-input-${invId}`);
-  const btn = $(`#inv-note-btn-${invId}`);
+  const noteInput = $(`.view.on #inv-note-input-${invId}`);
+  const btn = $(`.view.on #inv-note-btn-${invId}`);
   if(!noteInput) return;
 
   const note = noteInput.value.trim();
@@ -2001,7 +1630,8 @@ async function submitCaseNote(invId, claimId){
       body: JSON.stringify({ note: note, actor_id: 'SIU-AGENT-001' })
     });
 
-    toast('Evidence note appended and persisted');
+    toast('Evidence note saved.');
+    loadGlobal();
     if(claimId){
       await openDossier(claimId);
     } else {
@@ -2010,7 +1640,7 @@ async function submitCaseNote(invId, claimId){
   } catch(err){
     toast('Failed to append note: ' + (err instanceof ApiError ? err.message : err), 'err');
   } finally {
-    if(btn){ btn.disabled = false; btn.textContent = 'Append note'; }
+    if(btn){ btn.disabled = false; btn.textContent = 'Save note'; }
   }
 }
 
@@ -2056,7 +1686,7 @@ async function renderCaseDetail(id){
   root.innerHTML = `
     <div class="breadcrumbs"><a href="#/overview">Overview</a><span class="sep">/</span><a href="#/cases">SIU cases</a><span class="sep">/</span><span class="mono">${esc(id)}</span></div>
     <div class="page-head">
-      <div><div class="eyebrow">Case File</div><h1 id="siu-h" style="font-family:var(--mono)">${esc(id)}</h1></div>
+      <div><div class="eyebrow">Case file</div><h1 id="siu-h" style="font-family:var(--mono)">${esc(id)}</h1></div>
       <div class="head-meta"><a class="btn btn-ghost" href="#/cases">Back to register ${I.arrowR}</a></div>
     </div>
     <div id="case-page-body">${renderLoading('Opening case file.')}</div>`;
@@ -2089,7 +1719,7 @@ async function renderCaseDetail(id){
 
           ${isClosed ? `
             <div class="banner banner-neutral" style="margin-top:18px">
-              <span class="boa">Case Sealed & Immutable</span>
+              <span class="boa">Case closed</span>
               <span>This investigation reached terminal status (${esc(i.investigation_status)}). Database triggers enforce complete immutability.</span>
             </div>
           ` : `
@@ -2097,22 +1727,22 @@ async function renderCaseDetail(id){
               <!-- Status Transition Box -->
               <div class="card" style="border-color:var(--line-strong);background:var(--surface)">
                 <div class="card-h" style="background:var(--surface-2)">
-                  <h3 style="font-family:var(--serif);font-size:14px">Lifecycle Status Transition</h3>
-                  <span class="tiny mono faint">FSM Rule Guard</span>
+                  <h3 style="font-family:var(--sans);font-size:14px">Change case status</h3>
+                  <span class="tiny mono faint">Allowed transitions</span>
                 </div>
                 <div class="card-b" style="padding:14px;display:flex;flex-direction:column;gap:10px">
                   <div>
-                    <label class="l-label" style="display:block;margin-bottom:4px">Target State</label>
+                    <label for="inv-new-status-${esc(i.investigation_id)}" class="l-label" style="display:block;margin-bottom:4px">New status</label>
                     <select id="inv-new-status-${esc(i.investigation_id)}" class="field-input" style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:7px 10px;border-radius:4px;font-family:var(--mono);font-size:11.5px">
-                      ${allowedNext.map(s => `<option value="${s}">${s}</option>`).join('')}
+                      ${allowedNext.map(s => `<option value="${s}">${titleCase(s)}</option>`).join('')}
                     </select>
                   </div>
                   <div>
-                    <label class="l-label" style="display:block;margin-bottom:4px">Transition Note / Finding</label>
+                    <label for="inv-trans-notes-${esc(i.investigation_id)}" class="l-label" style="display:block;margin-bottom:4px">Reason for the change</label>
                     <input type="text" id="inv-trans-notes-${esc(i.investigation_id)}" placeholder="Rationale for status change..." class="field-input" style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:7px 10px;border-radius:4px;font-size:12px">
                   </div>
                   <div style="display:flex;justify-content:flex-end;margin-top:4px">
-                    <button id="inv-trans-btn-${esc(i.investigation_id)}" class="btn btn-terra btn-sm" onclick="submitStatusTransition('${esc(i.investigation_id)}')">Transition status</button>
+                    <button id="inv-trans-btn-${esc(i.investigation_id)}" class="btn btn-terra btn-sm" onclick="submitStatusTransition('${esc(i.investigation_id)}')">Update status</button>
                   </div>
                 </div>
               </div>
@@ -2120,13 +1750,13 @@ async function renderCaseDetail(id){
               <!-- Evidence Notes Box -->
               <div class="card" style="border-color:var(--line-strong);background:var(--surface)">
                 <div class="card-h" style="background:var(--surface-2)">
-                  <h3 style="font-family:var(--serif);font-size:14px">Append Evidence Note</h3>
-                  <span class="tiny mono faint">Persisted Log</span>
+                  <h3 style="font-family:var(--sans);font-size:14px">Add an evidence note</h3>
+                  <span class="tiny mono faint">Case log</span>
                 </div>
                 <div class="card-b" style="padding:14px;display:flex;flex-direction:column;gap:10px">
-                  <textarea id="inv-note-input-${esc(i.investigation_id)}" rows="3" placeholder="Enter witness statement, surveillance observation, or records finding..." style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:8px 10px;border-radius:4px;font-size:12px;font-family:var(--sans);resize:vertical"></textarea>
+                  <textarea aria-label="Evidence note" id="inv-note-input-${esc(i.investigation_id)}" rows="3" placeholder="Record what you found and where you found it." style="width:100%;background:var(--paper);border:1px solid var(--line-strong);padding:8px 10px;border-radius:4px;font-size:12px;font-family:var(--sans);resize:vertical"></textarea>
                   <div style="display:flex;justify-content:flex-end">
-                    <button id="inv-note-btn-${esc(i.investigation_id)}" class="btn btn-ghost btn-sm" onclick="submitCaseNote('${esc(i.investigation_id)}')">${I.plus}Append note</button>
+                    <button id="inv-note-btn-${esc(i.investigation_id)}" class="btn btn-ghost btn-sm" onclick="submitCaseNote('${esc(i.investigation_id)}')">${I.plus}Save note</button>
                   </div>
                 </div>
               </div>
@@ -2153,9 +1783,13 @@ function openCaseModal(claimId){
   claimVerified = null;
   $('#cf-claim-hint').textContent = 'Verified against the operational database before submission.';
   $('#case-overlay').classList.add('on');
+  $('#case-overlay').showModal();
   setTimeout(()=>{ try { $('#cf-claim').focus(); } catch{} }, 30);
 }
-function closeCaseModal(){ $('#case-overlay').classList.remove('on'); }
+function closeCaseModal(){
+  $('#case-overlay').close();
+  $('#case-overlay').classList.remove('on');
+}
 async function verifyCaseClaim(){
   const err = $('#cf-err');
   const id = $('#cf-claim').value.trim();
@@ -2210,11 +1844,13 @@ async function submitCase(){
   try {
     const created = await api('/investigations', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
     const newId = created.investigation_id || (created.investigation && created.investigation.investigation_id) || (created.investigation_ids && created.investigation_ids[0]) || '';
+    loadGlobal();
     toast(`Case ${newId ? newId + ' ' : ''}filed against ${claimId}.`);
     closeCaseModal();
     State.cases.page = 0; State.cases.selected = created.investigation_id;
     const v = parseRoute().view;
-    if(v === 'cases') renderCasesView();
+    if(v === 'cases' && newId) nav('/cases/'+encodeURIComponent(newId));
+    else if(v === 'cases') renderCasesView();
     else if((v === 'dossier' || v === 'claims') && State.dossier.claimId === claimId) {
       State.dossier.tab = 'case';
       openDossier(claimId);
@@ -2245,7 +1881,7 @@ $('#cf-claim').addEventListener('change', ()=>{
   $('#cf-claim-hint').textContent = 'Verified against the operational database before submission.';
 });
 
-loadGlobal();
+if(parseRoute().view!=='overview') loadGlobal();
 route();
 </script>
 </body>

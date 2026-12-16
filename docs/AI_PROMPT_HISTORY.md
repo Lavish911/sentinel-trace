@@ -154,3 +154,10 @@ ChatGPT was used during the project for architecture and implementation discussi
 
 
 
+
+
+## OpenAI Codex — investigator workspace update
+
+**Request summary** (paraphrased). Improve the visual presentation of Sentinel Trace and refresh the README and related project materials.
+
+The update covered the FastAPI cockpit, indicator-to-claim navigation, matching filters, regression tests, browser checks and documentation. This entry describes a later change and does not reconstruct the earlier missing ChatGPT prompts.

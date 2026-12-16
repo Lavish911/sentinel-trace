@@ -14,7 +14,7 @@ One Argon architecture-review prompt is labelled **reconstructed** because it wa
 
 ## Tool scope and attribution
 
-Four AI tools were used during the design and development of this project:
+The original project used the following four tools.
 
 - **Argon 4 (Google AI Studio)** — architecture planning, adversarial threat modeling, and independent audit review; recorded in the prompt history;
 - **Gemini 3.8 Flash (Antigravity)** — incremental implementation, test suite development, and debugging; recorded in the prompt history;
@@ -24,6 +24,10 @@ Four AI tools were used during the design and development of this project:
 One Argon architecture-review prompt is labelled **reconstructed** because it was summarized from session notes rather than exported verbatim.
 
 AI assistance was utilized during development for planning, code generation, and test creation; the running application does not invoke any external AI provider or model API at runtime. All scoring, indicator derivation, and fraud detection logic runs entirely locally on deterministic Python algorithms and SQLite triggers.
+
+## Investigator workspace update
+
+OpenAI Codex assisted with the subsequent interface redesign, operational dashboard aggregates, filter controls, regression tests, browser walkthrough, screenshots and documentation. This update retained the original detector logic, database schema and isolation between operational and evaluation data. The [verification guide](docs/VERIFICATION.md) covers the updated test suite.
 
 ## Candidate ownership and validation
 
